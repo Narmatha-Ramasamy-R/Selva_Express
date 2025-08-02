@@ -1,0 +1,70 @@
+/* You can add global styles to this file, and also import other style files */
+
+//== Vendor
+@import '~@fortawesome/fontawesome-free/css/brands.css';
+@import '~@fortawesome/fontawesome-free/css/regular.css';
+@import '~@fortawesome/fontawesome-free/css/solid.css';
+@import '~@fortawesome/fontawesome-free/css/fontawesome.css';
+@import '~simple-line-icons/css/simple-line-icons.css';
+@import '~weather-icons/css/weather-icons.css';
+@import '~weather-icons/css/weather-icons-wind.css';
+
+@import '~spinkit/css/spinkit.css';
+@import '~loaders.css/loaders.css';
+
+@import '~angular2-toaster/toaster.css';
+
+@import '~ng2-dnd/bundles/style.css';
+
+@import '~ag-grid-community/dist/styles/ag-grid.css';
+@import '~ag-grid-community/dist/styles/ag-theme-fresh.css';
+
+@import '~ika.jvectormap/jquery-jvectormap-1.2.2.css';
+
+@import '~jqcloud2/dist/jqcloud.css';
+
+@import '~summernote/dist/summernote.css';
+
+@import '~fullcalendar/dist/fullcalendar.min.css';
+
+@import '~codemirror/lib/codemirror.css';
+
+//== Bootstrap
+@import "./app/shared/styles/bootstrap.scss";
+//== Application
+@import "./app/shared/styles/app.scss";
+.mat-form-field-appearance-outline .mat-form-field-outline-thick {
+    color: red;
+    opacity: 1;
+}
+
+#inputdecs[disabled] { background-color:yellow; }
+// input[disabled] { background-color:rgb(214, 214, 207); }
+
+  input,textarea,select,label{
+    // height: 84%;
+   border-color: #FAE71E;
+//    font-size: 10.5px;
+  // font-family: 'Times New Roman', Times, serif;
+//   font-weight: bolder;    color: #1E2952;
+  }
+  input:focus,textarea:focus,select:focus,label:focus{
+    // height: 84%;
+   border-color: red;
+   box-shadow: #216579;
+//    font-size: 10.5px;
+  // font-family: 'Times New Roman', Times, serif;
+//   font-weight: bolder;    color: #1E2952;
+  }
+*{
+    text-transform: uppercase;
+
+}
+
+input{
+    outline: none;
+    // border: 1px solid #FAE71E;
+}
+.bg-danger{
+  background-color: #216579!important;
+}

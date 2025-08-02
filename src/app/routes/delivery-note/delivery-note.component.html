@@ -1,0 +1,432 @@
+<fieldset class="m-2 p-2 border border-danger border-rounded" style="z-index: 80px;">
+  <legend class=" " style="display: inline-block;width: 80px;"><span class="badge badge-danger" style="font-size: 18px;">Delivery Note</span></legend>
+  <div class="container-fluid">
+    <form [formGroup]="deliveryNoteForm" (ngSubmit)="onSubmit()">
+      <!-- Delivery Note Information -->
+      <div class="card shadow-sm mb-2">
+  
+        <div class="card-body">
+          <div class="row">
+            <!-- Delivery Note No -->
+            <div class="col-lg-3">
+              <div class="form-group">
+                <label for="quoteNo"><i class="fas fa-receipt"></i> Delivery Note No</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" formControlName="DN_NO" readonly id="quoteNo">
+                  <div class="input-group-append">
+                    <button type="button" class="btn btn-outline-secondary" (click)="getQuoteNumber()">
+                      <i class="fas fa-sync"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+            <!-- AWB Date -->
+            <div class="col-lg-3">
+              <div class="form-group">
+                <label for="awbDate"><i class="fas fa-calendar-alt"></i> AWB Date</label>
+                <input type="date" id="awbDate" class="form-control" formControlName="DN_Date">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- General Information -->
+      <div class="card shadow-sm mb-2">
+        <!-- <div class="card-header bg-primary text-white">
+          <h5><i class="fas fa-info-circle"></i> General Information</h5>
+        </div> -->
+        <div class="card-body">
+          <div class="row">
+            <div class="col-lg-3 form-group">
+              <label for="Despatch_documnet_no"><i class="fas fa-file-alt"></i> Despatch Document No.</label>
+              <input id="Despatch_documnet_no" formControlName="Despatch_documnet_no" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="Supplier_reference"><i class="fas fa-user"></i> Supplier Reference</label>
+              <input id="Supplier_reference" formControlName="Supplier_reference" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="Destination"><i class="fas fa-map-marker-alt"></i> Destination</label>
+              <input id="Destination" formControlName="Destination" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="Mode_Terms_of_Payment"><i class="fas fa-credit-card"></i> Mode/Terms of Payment:</label>
+              <input id="Mode_Terms_of_Payment" formControlName="Mode_Terms_of_Payment" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="Despatched_through"><i class="fas fa-truck"></i> Despatched Through:</label>
+              <input id="Despatched_through" formControlName="Despatched_through" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="Buyers_Order_no"><i class="fas fa-shopping-cart"></i> Buyer's Order No.:</label>
+              <input id="Buyers_Order_no" formControlName="Buyers_Order_no" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="Other_reference"><i class="fas fa-info-circle"></i> Other References:</label>
+              <input id="Other_reference" formControlName="Other_reference" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="DN_Dated"><i class="fas fa-calendar-alt"></i> Delivery Note Dated:</label>
+              <input id="DN_Dated" formControlName="DN_Dated" type="date" class="form-control">
+              <div *ngIf="deliveryNoteForm.controls['DN_Dated'].invalid && deliveryNoteForm.controls['DN_Dated'].touched"
+                class="error-message">
+                Delivery Note Dated is required.
+              </div>
+            </div>
+          </div>
+  
+        </div>
+      </div>
+  
+      <!-- Sender Information -->
+      <div class="card shadow-sm mb-2">
+        <!-- <div class="card-header bg-success text-white">
+          <h5><i class="fas fa-user-circle"></i> Sender Information</h5>
+        </div> -->
+        <div class="card-body">
+          <div class="row">
+            <div class="col-lg-3 form-group">
+              <label for="From_name"><i class="fas fa-user"></i> Sender Name</label>
+              <input id="From_name" formControlName="From_name" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="from_address"><i class="fas fa-map-marker-alt"></i> Sender Address</label>
+              <textarea id="from_address" formControlName="from_address" class="form-control" rows="1"
+                cols="1"></textarea>
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="Mobile_no"><i class="fas fa-phone fa-flip-horizontal"></i> Mobile No.</label>
+              <input id="Mobile_no" formControlName="Mobile_no" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="sender_State_name"><i class="fas fa-map"></i> State Name</label>
+              <input id="sender_State_name" formControlName="sender_State_name" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="sender_state_code"><i class="fas fa-barcode"></i> State Code</label>
+              <input id="sender_state_code" formControlName="sender_state_code" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="GSTIN_UIN"><i class="fas fa-file-invoice"></i> GSTIN/UIN</label>
+              <input id="GSTIN_UIN" formControlName="GSTIN_UIN" type="text" class="form-control">
+            </div>
+          </div>
+  
+        </div>
+      </div>
+  
+      <!-- Receiver Information -->
+      <div class="card shadow-sm mb-2">
+        <!-- <div class="card-header bg-warning text-dark">
+          <h5><i class="fas fa-user-circle"></i> Receiver Information</h5>
+        </div> -->
+        <div class="card-body">
+          <div class="row">
+            <div class="col-lg-3 form-group">
+              <label for="receiver_name"><i class="fas fa-user"></i> Receiver Name</label>
+              <input id="receiver_name" formControlName="receiver_name" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="receiver_address"><i class="fas fa-map-marker-alt"></i> Receiver Address</label>
+              <textarea id="receiver_address" formControlName="receiver_address" class="form-control" rows="1"></textarea>
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="receiver_Ph_no"><i class="fas fa-phone fa-flip-horizontal"></i> Receiver Phone No.</label>
+              <input id="receiver_Ph_no" formControlName="receiver_Ph_no" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="receiver_state_name"><i class="fas fa-map"></i> State Name</label>
+              <input id="receiver_state_name" formControlName="receiver_state_name" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="receiver_state_code"><i class="fas fa-barcode"></i> State Code</label>
+              <input id="receiver_state_code" formControlName="receiver_state_code" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="receiver_gstin_uin"><i class="fas fa-file-invoice-dollar"></i> GSTIN/UIN</label>
+              <input id="receiver_gstin_uin" formControlName="receiver_gstin_uin" type="text" class="form-control">
+            </div>
+  
+            <div class="col-lg-3 form-group">
+              <label for="remarks"><i class="fas fa-comment"></i> REMARKS</label>
+              <input id="remarks" formControlName="remarks" type="text" class="form-control">
+            </div>
+          </div>
+  
+        </div>
+      </div>
+  
+      <!-- Buttons -->
+      <div class="text-center">
+        <button *ngIf="this.deliveryNoteForm.value.DN_id == ''" type="submit" class="btn btn-success"
+          [disabled]="isSubmitting">
+          <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          <i class="fas fa-paper-plane"></i> Submit
+        </button>
+  
+        <button *ngIf="this.deliveryNoteForm.value.DN_id != ''" type="button" class="btn btn-warning ml-2"
+          [disabled]="isSubmitting" (click)="updateDetails()">
+          <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          <i class="fas fa-edit"></i> Update
+        </button>
+  
+        <button *ngIf="this.deliveryNoteForm.value.DN_id != ''" type="button" class="btn btn-primary ml-2"
+          (click)="classicModal.show(); setNoteid()">
+          <i class="fas fa-plus-circle"></i> Add Details
+        </button>
+  
+        <button type="button" class="btn btn-info ml-2" (click)="openSwal()">
+          <i class="fas fa-file-invoice-dollar"></i> Enter AWB Number
+        </button>
+  
+        <button class="ml-2 btn btn-danger" type="button" (click)="ResetDelNote()">
+          <i class="fas fa-sync-alt"></i> Reset
+        </button>
+      </div>
+    </form>
+  </div>
+  
+</fieldset> 
+
+
+<div class="container-fluid mt-4">
+  <div class="card shadow border-0">
+    <div class="card-body p-4">
+
+      <!-- Loading Spinner -->
+      <div *ngIf="isLoading" class="d-flex justify-content-center align-items-center py-5">
+        <div class="spinner-border text-danger" role="status">
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive" *ngIf="!isLoading">
+        <table class="table  table-bordered shadow-sm">
+          <thead class="thead-danger sticky-header">
+            <tr>
+              <th>#</th>
+              <th><i class="fas fa-hashtag"></i> DN NO</th>
+              <th><i class="fas fa-calendar-alt"></i> DN Date</th>
+              <th><i class="fas fa-file-alt"></i> Buyer Order No</th>
+              <th><i class="fas fa-calendar-check"></i> DN Dated</th>
+              <th><i class="fas fa-file-invoice"></i> Dispatch Doc No</th>
+              <th><i class="fas fa-map-marker-alt"></i> Destination</th>
+              <th><i class="fas fa-shipping-fast"></i> Dispatched Through</th>
+              <th><i class="fas fa-user"></i> From Name</th>
+              <th><i class="fas fa-address-card"></i> From Address</th>
+              <th><i class="fas fa-phone fa-flip-horizontal"></i> Mobile No</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of rowFilter; let i = index" [ngClass]="{ 'selected-row': selectedRow === i }"
+              (click)="onRowClick(i); edit(row)">
+              <td>{{ i + 1 }}</td>
+              <td>{{ row.DN_NO }}</td>
+              <td>{{ row.DN_Date }}</td>
+              <td>{{ row.Buyers_Order_no }}</td>
+              <td>{{ row.DN_Dated }}</td>
+              <td>{{ row.Despatch_documnet_no }}</td>
+              <td>{{ row.Destination }}</td>
+              <td>{{ row.Despatched_through }}</td>
+              <td>{{ row.From_name }}</td>
+              <td>{{ row.from_address }}</td>
+              <td>{{ row.Mobile_no }}</td>
+              <td style="white-space: nowrap;">
+                <i class="fas fa-file-pdf action-icon text-danger" (click)="exportToPDF(row.Despatch_documnet_no)"></i>
+                <i class="fas fa-file-excel action-icon text-success mx-2"
+                  (click)="exportToExcel(row.Despatch_documnet_no)"></i>
+                <i class="fas fa-trash-alt action-icon text-danger" (click)="delete(row.DN_id)"></i>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" [config]="{ backdrop: 'static', keyboard:false}" bsModal #classicModal="bs-modal" tabindex="-1"
+  role="dialog" aria-labelledby="myBigModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <fieldset  class="m-2 p-2  border border-danger border-rounded" style="z-index: 80px;border: 3px;">
+        <legend class="badge badge-danger" style="display: inline-block;width: fit-content;text-align: left;">Add Delivery Note Details</legend>
+        <div class="modal-header">
+          <!-- <h4 class="modal-title"></h4> -->
+          <button type="button" class="close" aria-label="Close">
+            <span aria-hidden="true" (click)="classicModal.hide();">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="container">
+            <form [formGroup]="deliveryNoteDetailsForm" (ngSubmit)="onSubmit1()">
+              <div class="row">
+                <!-- Description of Goods -->
+                <div class="col-lg-3 mb-3">
+                  <label for="descp_of_goods" class="form-label"><i class="fas fa-box"></i> Description of Goods</label>
+                  <input type="text" id="descp_of_goods" class="form-control" formControlName="descp_of_goods"
+                    placeholder="Enter description">
+                </div>
+  
+                <!-- HSN/SAC -->
+                <div class="col-lg-3 mb-3">
+                  <label for="HSN_SAC" class="form-label"><i class="fas fa-barcode"></i> HSN/SAC</label>
+                  <input type="text" id="HSN_SAC" class="form-control" formControlName="HSN_SAC"
+                    placeholder="Enter HSN/SAC">
+                </div>
+  
+                <!-- Part Number -->
+                <div class="col-lg-3 mb-3">
+                  <label for="part_no" class="form-label"><i class="fas fa-cog"></i> Part Number</label>
+                  <input type="text" id="part_no" class="form-control" formControlName="part_no"
+                    placeholder="Enter part number">
+                </div>
+  
+                <!-- Quality -->
+                <div class="col-lg-3 mb-3">
+                  <label for="quality" class="form-label"><i class="fas fa-check-circle"></i> Quality</label>
+                  <input type="text" id="quality" class="form-control" formControlName="quality"
+                    placeholder="Enter quality">
+                </div>
+  
+                <!-- Rate -->
+                <div class="col-lg-3 mb-3">
+                  <label for="rate" class="form-label"><i class="fas fa-tag"></i> Rate</label>
+                  <input type="number" id="rate" class="form-control" formControlName="rate" placeholder="Enter rate">
+                </div>
+  
+                <!-- Per -->
+                <div class="col-lg-3 mb-3">
+                  <label for="per" class="form-label"><i class="fas fa-balance-scale"></i> Per</label>
+                  <input type="number" id="per" class="form-control" formControlName="per" placeholder="Enter per">
+                </div>
+  
+                <!-- Amount -->
+                <div class="col-lg-3 mb-3">
+                  <label for="amt" class="form-label"><i class="fas fa-rupee-sign"></i> Amount</label>
+                  <input type="number" id="amt" class="form-control" formControlName="amt" placeholder="Enter amount">
+                </div>
+  
+                <!-- Remarks -->
+                <div class="col-lg-3 mb-3">
+                  <label for="remarks" class="form-label"><i class="fas fa-comment"></i> Remarks</label>
+                  <input type="text" id="remarks" class="form-control" formControlName="remarks"
+                    placeholder="Enter remarks">
+                </div>
+              </div>
+  
+  
+              <!-- Submit Button -->
+              <div class="row">
+                <div class="col-lg-3">
+                  <!-- Submit Button with Spinner -->
+                  <button *ngIf="!this.deliveryNoteDetailsForm.value.item_id" type="submit" class="btn btn-success"
+                    [disabled]="isSubmitting1" (click)="onSubmit1()">
+                    <span *ngIf="isSubmitting1" class="spinner-border spinner-border-sm" role="status"
+                      aria-hidden="true"></span>
+                    <i class="fas fa-paper-plane"></i> Submit
+                  </button>
+  
+                  <!-- Update Button with Spinner -->
+                  <button (click)="updateDetails1()" *ngIf="this.deliveryNoteDetailsForm.value.item_id" type="button"
+                    class="btn btn-warning ml-2" [disabled]="isSubmitting1">
+                    <span *ngIf="isSubmitting1" class="spinner-border spinner-border-sm" role="status"
+                      aria-hidden="true"></span>
+                    <i class="fas fa-edit"></i> Update
+                  </button>
+  
+                  <!-- Reset Button -->
+                  <button type="button" class="btn btn-danger ml-2" (click)="ResetDetails()">
+                    <i class="fas fa-undo"></i> Reset
+                  </button>
+                </div>
+  
+              </div>
+  
+  
+  
+            </form>
+            <div class="container-fluid mt-5">
+              <h3 class="mb-3 text-primary"><img src="assets/img/delivery-truck.gif" alt="" width="80px"
+                  height="80px">Delivery Note Items</h3>
+  
+              <!-- Loader -->
+              <div *ngIf="isLoadingItems" class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="sr-only">Loading...</span>
+                </div>
+              </div>
+  
+              <!-- Table -->
+              <div class="table-responsive">
+                <table class="table  table-bordered shadow-sm" *ngIf="!isLoadingItems">
+                  <thead class="table-dark text-center">
+                    <tr>
+                      <th>#</th>
+                      <th><i class="fas fa-box"></i> Description</th>
+                      <th><i class="fas fa-barcode"></i> HSN/SAC</th>
+                      <th><i class="fas fa-cog"></i> Part No</th>
+                      <th><i class="fas fa-check-circle"></i> Quality</th>
+                      <th><i class="fas fa-tag"></i> Rate</th>
+                      <th><i class="fas fa-balance-scale"></i> Per</th>
+                      <th><i class="fas fa-rupee-sign"></i> Amount</th>
+                      <th><i class="fas fa-comment"></i> Remarks</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-center">
+                    <tr *ngFor="let item of rowFilter1; let i = index" (click)="editDetails(item)">
+                      <td>{{ i+1 }}</td>
+                      <td>{{ item.Descp_of_Goods }}</td>
+                      <td>{{ item.HSN_SAC }}</td>
+                      <td>{{ item.part_no }}</td>
+                      <td>{{ item.quality }}</td>
+                      <td>₹{{ item.Rate | number:'1.2-2' }}</td>
+                      <td>{{ item.Per }}</td>
+                      <td>₹{{ item.Amount | number:'1.2-2' }}</td>
+                      <td>{{ item.remarks }}</td>
+                      <td>
+                        <i class="fas fa-trash-alt text-danger delete-icon"
+                          (click)="delete1(item.DN_ID, item.item_id)"></i>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+  
+  
+  
+  
+          </div>
+        </div>
+      </fieldset>
+    
+    
+    </div>
+  </div>

@@ -1,0 +1,389 @@
+<form class="form-validate mb-3" role="form" name="registerForm" novalidate="" [formGroup]="valForm">
+  <div class="card card-default">
+    <div class="card-body">
+      <div class="form-row">
+        <div class="col-lg-4">
+          <label id="con" style="margin-top: -2%;">MANIFEST PREPARATION</label>
+        </div>
+        <div class="col-lg-2">
+          <label>Total Pcs : <span
+              style="font-weight: bold;color :#fff;background-color: #e2693a;border-radius: 10px;padding: 2px 10px;">{{totalpcs}}</span></label>
+        </div>
+        <div class="col-lg-2">
+          <label>Total Weight : <span
+              style="font-weight: bold;color :#fff;background-color: #e2693a;border-radius: 10px;padding: 2px 10px;">{{total}}</span></label>
+        </div>
+        <div class="col-lg-2">
+          <label>Total ctn : <span
+              style="font-weight: bold;color :#fff;background-color: #e2693a;border-radius: 10px;padding: 2px 10px;">{{totalpcs}}</span></label>
+        </div>
+        <div class="col-lg-2">
+          <label>Total Bags : <span
+              style="font-weight: bold;color :#fff;background-color: #e2693a;border-radius: 10px;padding: 2px 10px;">0</span></label>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="col-lg-1 input-group">
+          <label class="required">Manifest Date </label>
+          </div>
+          <div class="col-lg-3 input-group">
+          <input class="form-control" type="date" formControlName="datee" (keydown.enter)="m_no_fo.focus()"
+            (change)="popupmanifest_no()">
+        </div>
+        <div class="col-lg-1 input-group" style="justify-content: center;">
+          <label class="required">Manifest No </label>
+          </div>
+          <div class="col-lg-3 input-group">
+          <input class="form-control" type="text" style="color: red;font-weight: bolder;"
+            (keydown.enter)="popupmanifest_no()" formControlName="manifest_no" (change)="popupmanifest_no()" #m_no_fo>
+        </div>
+        <div class="col-lg-1 input-group" style="justify-content: center;">
+          <label class="required">To Branch</label>
+          <!-- <select class="custom-select" style="border-color: #DE200B;" formControlName="destinationLocation"
+          (change)="consignor_city();insert(valForm.value);changeFn(valForm.value.destinationLocation)">
+          <option *ngFor="let consignee of consignee" value="{{consignee.point_id}}">{{consignee.origin_name}}
+        </select> -->
+        </div>
+        <div class="col-lg-3 input-group">
+          <input [typeaheadScrollable]=true [typeahead]="consignee" class="custom-select custom-select-sm" type="text"
+            [typeaheadMinLength]="0" #tobranch_fo formControlName="destinationLocation" #tobranch
+            [typeaheadOptionField]="'origin_name'" [(ngModel)]="origin_name" (ngModelChange)="changeFn(origin_name);mail_id()" />
+        </div>
+        <div class="col-lg-1 input-group">
+          <label class="required">Forwarder </label>
+          </div>
+          <div class="col-lg-3 input-group">
+          <select class="custom-select" style="border-color: #DE200B;height: 85%;" #forwarder_fo
+            formControlName="forwared_name" (keydown.enter)="mode_fo.focus()">
+            <option *ngFor="let forwarder of forwarder" value="{{forwarder.agentId}}">{{forwarder.agentName}}
+          </select>
+        </div>
+        <div class="col-lg-1 input-group" style="justify-content: center;">
+          <label class="required">Mode</label>
+          </div>
+          <div class="col-lg-3 input-group">
+          <select class="custom-select" style="border-color: #DE200B;height: 85%;" formControlName="transitTypeId"
+            (change)="insert(valForm.value)"  (keydown.enter)="city_name_fo.focus()" #mode_fo>
+            <option *ngFor="let fest of fest" value="{{fest.serviceTypeid}}${{fest.serviceTypeName}}">
+              {{fest.serviceTypeName}}</option>
+          </select>
+        </div>
+        <div class="col-lg-1 input-group" style="justify-content: center;">
+          <label class="required">City Name</label>
+          </div>
+          <div class="col-lg-3 input-group">
+          <input class="form-control" type="text" value="{{clientccity}}" (keydown.enter)="mf_ref_fo.focus()"
+            #city_name_fo>
+        </div>
+
+        <div class="col-lg-1 input-group">
+          <label class="required">MF Ref #</label>
+          </div>
+          <div class="col-lg-3 input-group">
+          <input class="form-control" type="text" style="height: 90%" (keydown.enter)="awbno.focus()" #mf_ref_fo>
+        </div>
+      
+      </div>
+    </div>
+  </div>
+</form>
+<form class="form-validate mb-3" role="form" name="registerForm" novalidate="" [formGroup]="awbForm" id="top">
+  <div class="card card-default" id="top">
+    <div class="card-body" id="top">
+      <div class="form-row">
+        <div class="col-lg-12 input-group">
+          <label class="d-flex justify-content-sm-center" id="con">CONSIGNMENT DETAILS</label>
+        </div>
+        <div class="col-lg-2 mb-3">
+          <label class="required">AWB No</label>
+          <input class="form-control" type="text" style="height: 50%;color: red;font-weight: bolder;"
+            formControlName="invoiceNo"  (keydown.enter)="get_dub(awbForm.value.invoiceNo);manifest_detail()" (keydown.tab)="get_dub(awbForm.value.invoiceNo)" #awbno>
+        </div>
+        
+
+        <!-- (keydown.enter)="awbManifestFn();" (keydown.tab)="awbManifestFn()" -->
+
+        <div class="col-lg-2">
+          <label class="required">Consignor</label>
+          <!-- (change)="get_clientname(awbForm.value.senderName)" -->
+          <!-- <select class="custom-select" style="border-color: hsl(202, 38%, 46%);" #des (keydown.enter)="key_dwn()"
+           formControlName="senderName">
+            <option *ngFor="let consignees of consignees" value="{{consignees.originId}}${{consignees.originName}}">{{consignees.originName}}
+            </option>
+          </select>
+          -->
+          <input [typeaheadScrollable]=true [typeahead]="consignees" (keydown.enter)="consignee_fo.focus()" 
+            class="custom-select custom-select-sm" type="text" typeaheadOptionsLimit=4000 [typeaheadMinLength]="0"
+            style="height: 40%;" #consignor_fo formControlName="senderName" [typeaheadOptionField]="'originName'"
+            [(ngModel)]="originName" (ngModelChange)="changeFnvv(originName);"/>
+        </div>
+        <div class="col-lg-2">
+          <label class="required">Consignee</label>
+          <input type="text" name="city" list="cityname" formControlName="recevierName" class="form-control" #congne
+            style="height: 40%;" (keydown.enter)="dest_fo()" #consignee_fo>
+          <datalist id="cityname">
+            <option *ngFor="let billing of fest">{{billing.consigneeName}}</option>
+
+          </datalist>
+        </div>
+        <div class="col-lg-2">
+          <!-- (change)="get_clientname(awbForm.value.destinationLocation)" -->
+          <label class="required">Destination</label>
+          <!-- <select class="custom-select" style="height: 40%;" #Pincode (keydown.enter)="congnor.focus()" 
+          formControlName="destinationLocation">
+            <option *ngFor="let desi of nation " value="{{desi.destinationId}}">{{desi.destinationName}}</option>
+          </select> -->
+
+          <input [typeaheadScrollable]=true [typeahead]="nation" class="custom-select custom-select-sm" type="text"
+            typeaheadOptionsLimit=4000 [typeaheadMinLength]="0" style="height: 40%;" #dest_foo
+            (keydown.enter)="congnor.focus()" formControlName="destinationLocation"
+            [typeaheadOptionField]="'destinationName'"   />
+          <!-- <input  [typeaheadScrollable]=true [typeahead]="nation" 
+          class="custom-select custom-select-sm" type="text" 
+          [typeaheadMinLength]="0"   style="border-color: #DE200B;" #Pincode (keydown.enter)="congnor.focus()" 
+          formControlName="destinationLocation" [typeaheadOptionField]="'destinationName'"  /> -->
+        </div>
+        <br>
+        <br>
+
+        <div class="col-lg-2">
+          <label class="required">Pincode</label>
+          <input class="form-control" type="text" style="height: 40%" formControlName="pinCode" #congnor
+            (keydown.enter)="Pkgs.focus()">
+        </div>
+        <div class="col-lg-1">
+          <label class="required">Pkgs</label>
+          <input class="form-control" type="text" style="height: 40%" formControlName="totCarton" #Pkgs
+            (keydown.enter)="weight.focus()">
+        </div>
+
+        <div class="col-lg-1">
+          <label class="required">Weight</label>&nbsp;&nbsp;&nbsp;&nbsp;
+          <input class="form-control" type="text" style="height: 40%" formControlName="totWeight" #weight
+            (keydown.enter)="pay.focus()">
+        </div>
+        <div class="col-lg-2 input-group">
+
+          <input class="form-control" type="text" value="{{invoice_nooo}}">
+        </div>
+        <!-- <div class="col-lg-1 input-group">
+          </div> -->
+        <div class="col-lg-2 input-group">
+        </div>
+        <div class="col-lg-2 input-group">
+        </div>
+        <div class="col-lg-2 input-group" style="justify-content: right;">
+          <label class="required">Payment Mode</label>
+          </div>
+          <div class="col-lg-2 input-group">
+          <select class="custom-select" style="border-color: #DE200B;height: 82%;" formControlName="payment_mode" #pay
+            (keydown.enter)="amount.focus()">
+            <option *ngFor="let payment of payment" value="{{payment.paymentMode}}">{{payment.paymentMode}}</option>
+          </select>
+        </div>
+        <div class="col-lg-1 input-group" style="justify-content: right;">
+          <label class="required" >Amount </label>        
+        </div>
+        <div class="col-lg-1 input-group">
+          <input class="form-control" type="text" style="height: 70%" formControlName="payment_amount" #amount
+          (keydown.enter)="save.focus()">
+        </div>
+
+        <!-- <div class="form-row" style="justify-content: center;"> -->
+          <div class="col-lg-12" style="text-align: center;">
+            <button class="btn btn-success" type="button" #save (click)="insertAwb()">ADD</button>&nbsp;
+            <button class="btn btn-info" type="button" (click)="double.show()">PRINT</button>&nbsp;
+            <button class="btn btn-warning" type="button" (click)="newmanifest()">NEW MANIFEST</button>&nbsp;
+            <button class="btn btn-success" type="button" (click)="manifestView.show()">View Manifest</button>&nbsp;
+            <button class="btn btn-info" type="button" (click)="update(awbForm.value)">update</button>&nbsp;
+            <button class="btn btn-danger" type="button" (click)="deletemanifest()">DELETE</button>&nbsp;
+            <button class="btn btn-info" type="button" (click)="pdfmail()">Send mail</button>&nbsp;
+            <!-- <button class="btn btn-info" type="button" [routerLink]="['/manifestnew']">NEW MANIFEST</button> -->
+          </div>
+        <!-- </div> -->
+
+      </div>
+    </div>
+  </div>
+</form>
+<!-- <div class="form-row">
+  <div class="col-lg-12" style="text-align: center;">
+    <button class="btn btn-success" type="button" #save (click)="insertAwb()">SAVE</button>&nbsp;
+    <button class="btn btn-danger" type="button" (click)="reset()">reset</button>&nbsp;
+    <button class="btn btn-info" type="button">EXPORT</button>
+  </div>
+</div> -->
+
+<!-- <div class="table-responsive" id="overflow">
+  <table class="table table-striped table-bordered table-hover">
+    <thead class="table table-striped table-bordered" id="customers" style="background-color: #DE200B;">
+      <tr>
+        <th class="th2" style="color:white;">SNO</th>
+        <th class="th2" style="color:white">AWB NO</th>
+        <th class="th2" style="color:white">ManifestNumber</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let manifestNumber of manifestNumber;let i=index">
+      <td (click)="edit(table)">{{i+1}}</td>
+      <td (click)="edit(table)">{{manifestNumber.awbNo}}</td>
+      <td (click)="edit(table)">{{manifestNumber.manifestNumber}}</td>
+     
+    </tr>
+    </tbody>
+  </table>
+</div> -->
+
+<div class="table-responsive" id="overflow">
+  <table class="table table-striped table-bordered table-hover">
+
+    <thead style="background-color: #DE200B;" id="customers">
+      <tr>
+        <th class="th2" style="width: 2%;color:white"><input type="checkbox" [(ngModel)]="isChecked"
+            [ngModelOptions]="{standalone: true}" (change)="cheched(isChecked)"></th>
+        <th class="th2" style="width: 3%;color:white">S NO</th>
+        <th class="th2" style="width: 5%;color:white">AWB NO</th>
+        <th class="th2" style="width: 5%;color:white">CONSIGNOR</th>
+        <th class="th2" style="width: 5%;color:white">CONSIGNEE</th>
+        <th class="th2" style="width: 5%;color:white">PCS</th>
+        <th class="th2" style="width: 5%;color:white">WGT</th>
+        <th class="th2" style="width: 5%;color:white">DESTINATION</th>
+        <th class="th2" style="width: 5%;color:white">PINCODE</th>
+        <th class="th2" style="width: 5%;color:white">MANIFESTNUMBER</th>
+      </tr>
+    </thead>
+    <tbody *ngFor="let manifestNumber of check;let i=index">
+      <tr (click)="edit(manifestNumber)">
+        <td style="width: 2%;"><input type="checkbox" [(ngModel)]="check[i].isChecked"
+            [ngModelOptions]="{standalone: true}">
+        <td style="width: 3%;" (click)="cheched(isChecked)">{{i+1}}</td>
+        <td style="width: 5%;">{{manifestNumber.invoice_no}}</td>
+        <td style="width: 5%;">{{manifestNumber.sender_name}}</td>
+        <td style="width: 5%;">{{manifestNumber.receiver_name}}</td>
+        <td style="width: 5%;">{{manifestNumber.total_carton}}</td>
+        <td style="width: 5%;">{{manifestNumber.total_weight}}</td>
+        <td style="width: 5%;">{{manifestNumber.delivery_area}}</td>
+        <td style="width: 5%;">{{manifestNumber.pin_code}}</td>
+        <td style="width: 5%;">{{manifestNumber.ptp_mf_no}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+
+<!-- popup -->
+<div class="modal fade" bsModal #double="bs-modal" tabindex="-1" role="dialog" aria-labelledby="myBigModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn btn-danger" data-dismiss="modal" (click)="double.hide()">&times;</button>
+      </div>
+      <div class="card">
+        <div class="form-row">
+          <div class="col-lg-4 mb-3">
+            <label class="drslabel">Manifest&nbsp;Print:</label>
+          </div>
+        </div>
+      </div>
+      <div class="card card-default">
+
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="col-lg-4">
+
+              <label style="font-size: 20px;color:black;font-weight: bold;">Organization</label>
+              <select class="custom-select">
+                <option>BLUEWINGS CARGO</option>
+              </select>
+            </div>
+          </div>
+          <br>
+          <br>
+          <br>
+          <div class="col-lg-8">
+            <div class="c-radio" style="text-align: center;">
+              <label class="aa">
+                <input type="radio" name="Clr" style="border-color: #DE200B;" value="-1" [(ngModel)]="paymentMode"
+                  [ngModelOptions]="{standalone: true}" [checked]="true">
+                <span class="fa fa-circle" checked></span>ALL</label>&nbsp;&nbsp;&nbsp;
+              <!-- <label class="aa">
+                    <input type="radio" checked name="Clr" style="border-color: #DE200B;"  
+                    value="CREDIT" [(ngModel)]="paymentMode" [ngModelOptions]="{standalone: true}">
+                 
+                    <span class="fa fa-circle"></span>CREDIT</label>&nbsp;&nbsp;&nbsp;
+               <label  class="aa">
+                      <input type="radio" name="Clr" style="border-color: #DE200B;"  
+                      value="CASH" [(ngModel)]="paymentMode" [ngModelOptions]="{standalone: true}">      
+                      <span class="fa fa-circle"></span>CASH</label>&nbsp;&nbsp;&nbsp; 
+               <label  class="aa">
+                        <input type="radio" name="Clr" style="border-color: #DE200B;" 
+                        value="to_pay_cash" [(ngModel)]="paymentMode" [ngModelOptions]="{standalone: true}">
+                        <span class="fa fa-circle"></span>TO PAY CASH</label>&nbsp;&nbsp;&nbsp;   -->
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <button class="btn btn-danger" type="button" (click)="pdfdown()">PRINT</button>&nbsp;
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" bsModal #manifestView="bs-modal" tabindex="-1" role="dialog" aria-labelledby="myBigModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <label>Manifest View</label>
+        <button type="button" class="btn btn-danger" data-dismiss="modal" (click)="manifestView.hide()">&times;</button>
+      </div>
+      <div class="card card-default">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="col-lg-4">
+              <label>From Date</label>
+              <input class="form-control" type="date" style="height: 50%;" [(ngModel)]="fromdatemanifest">
+            </div>
+            <div class="col-lg-4">
+              <label>To Date</label>
+              <input class="form-control" type="date" style="height: 50%;" [(ngModel)]="todatemanifest">
+            </div>
+            <div class="col-lg-4">
+              <label style="margin-left: -200%;">.</label><br>
+              <button class="btn btn-info" (click)="SP1_O_get_manifest()">SEARCH</button>
+            </div>
+          </div>
+          <div class="table-responsive" id="overflow2">
+            <table class="table table-striped table-bordered table-hover">
+              <thead style="background-color: #DE200B;" id="customers">
+                <tr>
+                  <th class="th2" style="width: 3%;color:white">S.N</th>
+                  <th class="th2" style="color:white">Manifest No</th>
+                  <th class="th2" style="color:white">Manifest Date</th>
+                  <th class="th2" style="color:white">Origin</th>
+                  <th class="th2" style="color:white">Destination</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let get_manifest of get_manifest;let i=index"
+                  (click)="assignmanifest(get_manifest.ptp_mf_no);manifestView.hide()">
+                  <td style="width: 3%;">{{i+1}}</td>
+                  <td>{{get_manifest.ptp_mf_no}}</td>
+                  <td>{{get_manifest.mf_date}}</td>
+                  <td>{{get_manifest.source_br_name}}</td>
+                  <td>{{get_manifest.dest_br_name}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

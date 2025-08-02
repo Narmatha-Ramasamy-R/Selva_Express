@@ -1,0 +1,244 @@
+
+<form [formGroup]="valForm" class="form-validate mb-3" role="form" name="registerForm" novalidate="">  
+  <h3>AWB BRANCH INSCAN</h3>
+  <div class="row">
+    <div class="col-sm-9">
+      <div class="card card-default">
+        <div class="card-body">            
+            <div class="row">
+              <div class="col-sm-3">
+                <label class="ss">INSCAN_DATE</label>
+            <input type="date" class="form-control" style="border-color: #DE200B;"
+            formControlName="date" (change)="get_table()">
+              </div>
+              <div class="col-lg-9">
+                <div class="c-radio" style="text-align: center;">
+                  <label class="aa">
+                    <input type="radio"  name="Clr" [(ngModel)]="searchtype" [ngModelOptions]="{standalone: true}" 
+                    style="border-color: #DE200B;" value="auto">
+                    <span class="fa fa-circle" style="margin-top: 6%;"></span>Invoice no</label>&nbsp;&nbsp;&nbsp;
+                    <label  class="aa">
+                      <input type="radio" name="Clr" [(ngModel)]="searchtype" [ngModelOptions]="{standalone: true}" 
+                      style="border-color: #DE200B;" value="manual" checked>
+                      <span class="fa fa-circle"  style="margin-top: 6%;"></span>Manifest no</label>&nbsp;&nbsp;&nbsp;                   
+                </div>
+              </div>
+            </div><br>
+            <div class="row">
+              <div class="col-sm-6" *ngIf ="searchtype == 'auto'">
+                <label class="awbno">Invoice No</label>
+            <input type="type" class="form-control" 
+            style="border-color: #DE200B;" formControlName="awbNo" #bb (keydown.enter)="carton_summary(valForm.value);
+            insert_inscanBranch(valForm.value)" >
+              </div>
+              <div class="col-sm-6" *ngIf ="searchtype == 'manual'">
+                <label class="awbno">Manifest No</label>
+            <input type="type" class="form-control" 
+            style="border-color: #DE200B;" formControlName="manifestNo" #bb (keydown.enter)="carton_summary(valForm.value);
+            insert_inscanBranch(valForm.value)">
+              </div>
+                  </div><br>
+                  <div class="form-row">
+    
+                    <div class="col-lg-12" style="text-align: center;">  
+                      <button class="btn btn-danger" type="button" (click)="get_table(valForm.value)">SHOW</button>&nbsp;
+                      <button class="btn btn-success" type="button" (click)="insert_inscanBranch(valForm.value)">SAVE</button>&nbsp;
+                      <button class="btn btn-danger" type="button" (click)="update_Inscanbranch(valForm.value)">UPDATE</button>&nbsp;
+                      <button class="btn btn-danger" type="button" (click)="delete_Inscanbranch(valForm.value)">DELETE</button>&nbsp;
+                      <button class="btn btn-info" type="button" (click)="reset()">RESET</button>
+                    </div>
+                    </div><br>
+        
+            </div>
+            </div>
+            </div>
+            <div class="col-sm-3">
+              <div class="card card-default">
+                <div class="card-body">
+                  <h4 style="color: red;font-weight: bold;font-size: 16px;">Summary</h4>
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <label style="color: black;font-weight: bold;font-size: 15px;">TOTAL&nbsp;CARTON:</label>
+                    </div>
+                    <div class="col-sm-3">
+                      <label style="color: red;font-weight: bold;font-size: 15px;">{{valu}}</label>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <label style="color: black;font-weight: bold;font-size: 15px;">Received&nbsp;CARTON:</label>
+                    </div>
+                    <div class="col-sm-3">
+                      <label style="color: red;font-weight: bold;font-size: 15px;">{{received}}</label>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <label style="color: black;font-weight: bold;font-size: 15px;">Un&nbsp;Received&nbsp;CARTON:</label>
+                    </div>
+                    <div class="col-sm-3">
+                      <label style="color: red;font-weight: bold;font-size: 15px;">{{un}}</label>
+                    </div>
+                  </div>
+  
+                  
+                </div>
+              </div>
+            </div>
+            </div>
+
+  <div class="card card-default">
+    <div class="card card-body">
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered table-hover">
+        <thead style="background-color: #DE200B;" id="customers">
+          <tr>
+            <th class="th2">S NO</th>
+            <th class="th2">AWB NO</th>
+            <th class="th2">Carton NO</th>
+            <th class="th2">INSCAN DATE</th>
+           
+            </tr>
+         </thead>
+         <tbody *ngFor="let table of table; let i=index">
+          <tr (click)="edit(table)">
+            <td style="width: 3%;">{{i+1}}</td> 
+             <td style="width: 5%;">{{table.invoiceNumber}}</td> 
+            <td style="width: 5%;">{{table.total_crt}}</td>
+            <td style="width: 5%;">{{table.date}}</td> 
+          </tr>
+         </tbody>
+         </table>
+         </div>
+         </div>
+         </div>
+        
+
+         <div class="modal fade" bsModal #single="bs-modal" tabindex="-1" role="dialog" aria-labelledby="myBigModalLabel"
+         aria-hidden="true">
+         <div class="modal-dialog modal-xl">
+             <div class="modal-content">
+                 <div class="modal-header" >
+                    
+                     <button type="button" class="close" data-dismiss="modal" (click)="single.hide()">&times;</button>
+                 </div>
+                 <div class="card">
+           <label style="text-align: center;font-size: 35px;color:black"> BRANCH INSCAN AWB NO's</label>
+                </div>
+                 <div class="card card-default">
+
+                     <div class="modal-body">
+                      <div class="form-row">
+                       
+                        <div class="col-sm-5">
+                            <label style="font-size: 25px;margin-left:200PX;color:black">Date</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="datetime-local" class="form-control"  >
+                        </div>
+                        <div class="col-sm-2">
+                         
+                      </div>
+                      <div class="col-sm-2">
+                      <button class="btn btn-info" type="button">BACK</button>
+                      </div>
+                        </div>
+                         
+                         <div class="table-responsive" id="overflow" style="height: 400px;">
+                             <table class="table table-striped table-bordered  ">
+                              <thead  style="background-color: #DE200B;">
+                                     <tr >
+                                         <th class="th2">SI.No</th>
+                                         <th class="th2">AWB NO</th>
+                                         <th class="th2">ORIGIN BRANCH</th>
+                                     </tr>
+     
+                                 </thead>
+                                 <tbody>
+                                     <tr>
+                                         <th></th>
+                                         <th></th>
+                                         <th></th>
+                                         
+                                     </tr>
+                                 </tbody>
+                             </table>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </div> 
+
+
+
+     <div class="modal fade" bsModal #double="bs-modal" tabindex="-1" role="dialog" aria-labelledby="myBigModalLabel"
+         aria-hidden="true">
+         <div class="modal-dialog modal-xl">
+             <div class="modal-content">
+                 <div class="modal-header" >
+                    
+                     <button type="button" class="close" data-dismiss="modal" (click)="double.hide()">&times;</button>
+                 </div>
+                 <div class="card">
+           <label style="text-align: center;font-size: 35px;color:black"> VERIFICATION OF AWB NO's</label>
+                </div>
+                 <div class="card card-default">
+
+                     <div class="modal-body">
+                      <div class="form-row">
+                       
+                        <div class="col-lg-5 mb-3" >
+                            <label style="font-size: 25px;margin-left:200PX;color:black">Date</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <input type="date" class="form-control"  >
+                        </div>
+                        <div class="col-lg-5 mb-3" >
+                          <label style="font-size: 25px;margin-left:200PX;color:black">Branch</label>
+                      </div>
+                      <div class="col-lg-3 mb-3">
+                          <select class="custom-select"></select>
+                      </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-row">
+                            <div class="col-lg-12" style="margin-left:250%"> 
+                            <button class="btn btn-dark" type="button">SEARCH</button>&nbsp;
+                            <button class="btn btn-dark" type="button">BACK</button>&nbsp;
+                            </div>
+                            </div>
+              
+                          </div><br>
+                         
+                         <div class="table-responsive" id="overflow" style="height: 400px;">
+                             <table class="table table-striped table-bordered  ">
+                              <thead  style="background-color: #DE200B;">
+                                     <tr >
+                                         <th class="th2">SI.No</th>
+                                         <th class="th2">AWB NO</th>
+                                         <th class="th2">AWB DATE</th>
+                                         <th class="th2">STATUS</th>
+                                     </tr>
+     
+                                 </thead>
+                                 <tbody>
+                                     <tr>
+                                         <td></td>
+                                         <td></td>
+                                         <td></td>
+                                         <td></td>
+
+                                         
+                                         
+                                     </tr>
+                                 </tbody>
+                             </table>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </div> 
+    </form>
+

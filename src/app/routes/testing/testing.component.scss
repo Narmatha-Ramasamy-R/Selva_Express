@@ -1,0 +1,56 @@
+.th2{
+    color: #fff;
+}#overflow {
+    height: 180px;
+    overflow: scroll;
+    border: 1px solid #ccc;
+  }
+ .thead{
+    background-color: #DE200B;
+    padding-top: 0.8%;
+    padding-bottom: 0.5%;
+    color: white;
+    top: 0;
+    position: sticky;
+  }
+  th{
+    font-size: 12px;
+  }::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px rgb(214, 216, 219); 
+    // border-radius: 3px;
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: lightgray; 
+    border-radius: 2.6px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background:grey; 
+  }
+  label{
+    font-size: 15px;
+    font-weight: bolder;
+    color: rgb(117, 81, 151);
+  }
+  input{
+    border-color: #DE200B;
+   
+  }
+
+
+//   .con{   
+//    font-size: 18px;
+//    color:rgba(0, 0, 0, 0.781);
+//    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+//    font-weight: bold;
+  
+// }

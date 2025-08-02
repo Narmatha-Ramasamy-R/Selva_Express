@@ -1,0 +1,116 @@
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+
+<div class="form-row">
+  <div class="col-lg-12">
+    <div class="shadow-lg p-4 mb-5 bg-white rounded">
+<div class="row" id="head">
+  <div class="col-lg-5"></div>
+  <div class="col-lg-4">
+    <p style="font-size: 22px;">AGENT DISPATCH REPORT</p>
+  </div>
+  <div class="col-lg-4"></div>
+</div>
+<div class="form-row">
+  <div class="col-lg-4">
+    <label class="required">From Date</label>
+    <input class="form-control" type="date" formControlName="fromDate" #to_date (keydown.enter)="from_d.focus()"> 
+  </div>
+  <div class="col-lg-4">
+    <label class="required">To Date</label>
+    <input class="form-control" type="date"  formControlName="toDate" #from_d (keydown.enter)="age_n.focus()"> 
+  </div>
+  <div class="col-lg-4">
+    <label class="required">Agent_Name</label>
+    <select class="custom-select"  (keydown.enter)="branch_name_f.focus()" formControlName="agentId" #age_n>
+      <option *ngFor="let agent of agent" value="{{agent.agentId}}">{{agent.agentName}}</option>
+      </select>
+   
+  </div>
+ 
+ 
+</div>
+<br>
+<div class="form-row" style="margin-left: 480px;">
+  <div class="form-group col-md-12">
+    <button class="btn btn-danger" type="button" (click)="get_agent_rate(valForm.value)">Show</button>&nbsp;&nbsp;
+    <button class="btn btn-danger" type="button" >Export</button>&nbsp;&nbsp;
+  </div>
+</div>
+<div class="table-responsive" id="overflow">
+  <table class="table table-striped table-bordered table-hover">
+    <thead style="background-color: #DE200B;top: 0;position: sticky;">
+      <tr>
+        <th class="th2">SINO</th>
+        <th class="th2">MAWB_NO</th>
+        <th class="th2">Transit_Date</th>
+        <th class="th2">Manifest_No</th>
+        <th class="th2">Dispatch_Origin_Name</th>
+        <th class="th2">Dispatch_Destination_Name</th>
+        <th class="th2">Dispatch_Company_Name</th>
+        <th class="th2">Dispatch_Flight_No</th> 
+        <th class="th2">Dispatch_pcs</th> 
+        <th class="th2">Dispatch_weight</th> 
+        <th class="th2">Purchase_Flight_No</th>  
+        <th class="th2">Purchase_Destination</th>
+        <th class="th2">Purchase_weight</th> 
+        <th class="th2">Quotation_rate</th> 
+        <th class="th2">Quotation_special_rate</th>  
+        <th class="th2">Quotation_Discount</th> 
+        <th class="th2">Quotation_Discount_Amount</th> 
+        <th class="th2">Quotation_Flight_No</th>  
+        <th class="th2">Quotation_Airlines</th>
+        <th class="th2">Sales_rate</th> 
+        <th class="th2">Purchase_rate</th> 
+        <th class="th2">ProfitLoss </th>  
+
+        <!-- <th class="th2">Airline_Name</th> 
+        <th class="th2">Origin_Port</th> 
+        <th class="th2">Destination_Port</th> 
+        <th class="th2">Flight_No</th> 
+        <th class="th2">Pcs</th> 
+        <th class="th2">Wght</th> 
+        <th class="th2">Bill_No</th> 
+        <th class="th2">Bill_Date</th> 
+        <th class="th2">GST_No</th> 
+        <th class="th2">Invoice_No</th> 
+        <th class="th2">Basic_Amount</th> 
+        <th class="th2">GST_Amount</th> 
+        <th class="th2">Net_Value</th> 
+        <th class="th2">Other_Charges</th> 
+        <th class="th2">Total_Amount</th> 
+        <th class="th2">Purchase_Discount_Amount</th> 
+        <th class="th2">Quotation_Discount-Amount</th>  -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let agent_tab of agent_tab, let i=index" >
+        <td>{{i+1}}</td>
+        <td>{{agent_tab.consignmentNo}}</td>
+        <td>{{agent_tab.transitDate}}</td>
+        <td>{{agent_tab.manifestNo}}</td>
+        <td>{{agent_tab.dispatchOriginName}}</td>
+        <td>{{agent_tab.dispatchDestinationName}}</td>
+        <td>{{agent_tab.companyName}}</td>
+        <td>{{agent_tab.dispatchFleightNo}}</td>
+        <td>{{agent_tab.dispatchPcs}}</td>
+        <td>{{agent_tab.dispatchweight}}</td>
+        <td>{{agent_tab.purchaseFleightNo}}</td>
+        <td>{{agent_tab.purchaseDestinationName}}</td>
+        <td>{{agent_tab.purchaseweight}}</td>
+        <td>{{agent_tab.quotationRate}}</td>
+        <td>{{agent_tab.quotationSpecialRate}}</td>
+        <td>{{agent_tab.quotationDiscount}}</td>
+        <td>{{agent_tab.quotationDiscountAmount}}</td>
+        <td>{{agent_tab.quotationFlightNo}}</td>
+        <td></td>
+        <td>{{agent_tab.salesRate}}</td>
+        <td>{{agent_tab.purchaseRate}}</td>
+        <td>{{agent_tab.profitLoss}}</td>       
+        </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+</div>
+</div>
+</form>

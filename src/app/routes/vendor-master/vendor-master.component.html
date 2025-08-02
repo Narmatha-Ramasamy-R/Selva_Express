@@ -1,0 +1,116 @@
+
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+  <div class="card car-default">
+
+    <div class="form-row">
+   
+    
+      <div class="col-lg-12">
+        <div class="shadow-lg p-3 mb-5 bg-white rounded">
+          <div class="row" id="head" >
+            <div class="col-lg-5"></div>
+            <div class="col-lg-2"><p>PURCHASE MASTER</p></div>
+            <div class="col-lg-5"></div>
+          </div><br>
+          <div class="form- row" >
+            <div class="col-lg-2">
+              <label class="required">Vendor Name</label>
+              <select class="custom-select" formControlName="vendor_name" #country_f (keydown.enter)="bill_no.focus()" (change)="get_wantalpha()">
+                <option value="-1">ALL</option>
+                <option *ngFor="let clientt of clientt" value="{{clientt.originName}}">{{clientt.originName}}</option>
+              </select>
+              
+            </div>
+            <div class="col-lg-2" >
+              <label class="required">Bill No</label>
+              <input class="form-control" formControlName="bill_no" #bill_no (keydown.enter)="pur_dat.focus()">
+              
+            </div>
+            <div class="col-lg-2">
+              <label class="required">Purchase Date</label>
+              <input class="form-control" formControlName="purchase_date" type="date" #pur_dat (keydown.enter)="from_awb.focus()"> 
+              
+            </div>
+            <div class="col-lg-2">
+              <label>From AWB no</label>
+              <input class="form-control" formControlName="awb_starting_no" #from_awb (keydown.enter)="to_awb.focus()" >
+            </div>
+            <div class="col-lg-2">
+              <label>To AWB no</label>
+              <input class="form-control" formControlName="awb_ending_no" #to_awb (keydown.enter)="total_leaf();want_start.focus()" >
+            </div>
+            <div class="col-lg-2">
+              <label>Want Start Alphabet</label>
+              <input class="form-control" formControlName="want_start_albabet" #want_start (keydown.enter)="awb_type.focus()" >
+              <!-- <select class="custom-select" formControlName="want_start_albabet" #want_start (keydown.enter)="awb_type.focus()">
+                <option *ngFor="let get_alpha of get_alpha">{{get_alpha.awb_type}}</option>
+              </select> -->
+            </div>
+            <div class="col-lg-2">
+              <label>Awb Type</label>
+              <!-- <input class="form-control" formControlName="awb_type" #awb_type (keydown.enter)="total_lea.focus()" > -->
+              <select class="custom-select" formControlName="awb_type" #awb_type (keydown.enter)="total_lea.focus()">
+                <option value="">-select-</option>
+                <option *ngFor="let get_alpha of get_alpha">{{get_alpha.awb_type}}</option>
+              </select>
+            </div>
+            <div class="col-lg-2">
+              <label>Total Leaf</label>
+              <input class="form-control" formControlName="total_no_leaf" value= "{{total_leaff}}" #total_lea>
+            </div>
+            
+         </div>
+         <br>
+         
+          <div class="form-row" style="margin-left: 500px;">
+             <div class="form-group col-md-12">       
+            <button class="btn btn-primary" type="button" #save_btn  
+           (click)="insertvendorr(valForm.value)" >  Save<div *ngIf="isSAving" class="lds-ring" style="zoom: 30%;"><div></div><div></div><div></div><div></div></div></button>&nbsp;&nbsp;
+           <button class="btn btn-primary" (click)="Reset123()">Reset</button>
+            <!-- <button class="btn btn-primary" type="button" 
+           >Update</button>&nbsp;&nbsp;
+            <button class="btn btn-primary" type="button"
+           >Delete</button>&nbsp;&nbsp;
+            <button class="btn btn-primary" type="button" >Clear</button>&nbsp;&nbsp;
+            <button type="button" class="btn btn-primary">Export</button> -->
+          </div>
+          </div>
+      
+          <div class="card card-default">
+          <div class="table-responsive" id="overflow">
+            <table class="table table-striped table-bordered" id="customers">
+        
+              <thead style="background-color: #216579;top: 0;position: sticky;">
+                <tr>
+                  <th class="th2"  style="width: 5%;">SI NO</th>
+                  <th class="th2"  style="width: 20%;">Bill No</th>
+                  <th class="th2"  style="width: 20%;">From AWB no</th>
+                  <th class="th2"  style="width: 20%;">To AWB no</th>
+                  <th class="th2"  style="width: 20%;">AWB Type</th>
+                  <th class="th2"  style="width: 20%;">Total Leaf</th>
+                
+                </tr>
+              </thead>
+              <tbody>
+                
+                <tr  *ngFor="let vendor_get of vendor_get, let i=index">
+                  <td>{{i+1}}</td>
+                 <td>{{vendor_get.bill_no}}</td>
+                 <td>{{vendor_get.awb_starting_no}}</td>
+                 <td>{{vendor_get.awb_ending_no}}</td>
+                 <td>{{vendor_get.awb_type}}</td>
+                 <td>{{vendor_get.total_no_leaf}}</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+        
+        </div>
+      </div>
+    </div>
+      <!-- <div class="col-lg-2">
+      </div> -->
+    
+    </div>
+    </div>
+  </form>

@@ -1,0 +1,326 @@
+// p{
+//     font-size: 20px;
+//     font-weight: bolder;
+//     font-family: Arial, Helvetica, sans-serif;
+//     color:white;
+//     margin-top: 4px;
+// }
+// label{
+//     font-weight: bold;
+// }
+// .sum{
+//     font-size: 20px;
+//     font-weight: bolder;
+//     font-family: Arial, Helvetica, sans-serif;
+//     color:red;
+   
+//     margin-left: 70px;
+ 
+// } 
+// #overflow{
+//     overflow: scroll;
+//     border: 1px solid #ccc;
+//   }
+//   thead {
+//     background: linear-gradient(to bottom, #66ccff 1%, #0099cc 100%);
+//     text-align: center;
+// }
+// .table-responsive
+// thead th {
+// position: sticky;
+// top: 0;
+// color: white;
+// }
+.visuval-hidden{
+  visibility: hidden;
+}
+#head{
+    background: #216579;
+   // background: linear-gradient(90deg, #DE200B 0%,#DE200B 0%,#DE200B 12%, rgb(244, 155, 130) 100%);
+    color: white;
+    margin-top: -1rem;
+    height: 30px;
+  }
+  #customers th {
+  
+    padding-top: 1%;
+    padding-bottom: 1%;
+    color: white;
+    font-size: small;
+  }
+  .table-responsive {
+    overflow-y: auto;
+    overflow: scroll;
+   
+  }
+  
+  .table-responsive thead th {
+    color: white;
+    position: sticky;
+    top: 0;
+  
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px rgb(214, 216, 219); 
+    // border-radius: 3px;
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: lightgray; 
+    border-radius: 2.6px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background:grey; 
+  }
+  #overflow {
+  
+    height: 380px;
+    overflow: scroll;
+    border: 1px solid #ccc;
+  }
+  .th2{
+    color: white;
+  }
+  .btn-hover {
+    width: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+   
+    margin: 4px;
+    height: 30px;
+    text-align:center;
+    border: none;
+    background-size: 300% 100%;
+  
+    border-radius: 50px;
+    
+    -o-transition: all .4s ease-in-out;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+  }
+  
+  .btn-hover:hover {
+    background-position: 100% 0;
+    
+    -o-transition: all .4s ease-in-out;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+  }
+  
+  .btn-hover:focus {
+    outline: none;
+  }
+  
+  
+  // .btn-hover.color-3 {
+  //   background-image: linear-gradient(to right, #162a62, #764ba2, #162a62, #162a62);
+  //   box-shadow: 0 4px 15px 0 rgba(116, 79, 168, 0.75);
+  // }
+  .btn-hover.color-3 {
+    background-image: linear-gradient(to right, #DE200B, #DE200B, #DE200B);
+    box-shadow: 0 4px 15px 0 rgba(116, 79, 168, 0.75);
+  }
+  .summary{
+    text-align: center;
+    background-color: #216579;
+    color: white;
+    border-radius: 50px;
+    border: none;
+  }
+
+
+
+  // uploadfile
+   // upload file
+   .file {
+    opacity: 0;
+    width: 0.1px;
+    height: 0.1px;
+    position: absolute;
+  }
+  .file-input label {
+    display: block;
+    position: relative;
+    width: 100px;
+    height: 40px;
+    border-radius: 25px;
+    background: linear-gradient(40deg, #216579, #216579);
+    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform .2s ease-out;
+  }
+
+
+//   fileeeeee
+input[type="file"] {
+    position: relative;
+  }
+  
+  input[type="file"]::file-selector-button {
+    width: 136px;
+    color: transparent;
+  }
+  
+  /* Faked label styles and icon */
+  input[type="file"]::before {
+    position: absolute;
+    pointer-events: none;
+    top: 10px;
+    left: 16px;
+    height: 20px;
+    width: 20px;
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230964B0'%3E%3Cpath d='M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zM7 9l1.41 1.41L11 7.83V16h2V7.83l2.59 2.58L17 9l-5-5-5 5z'/%3E%3C/svg%3E");
+  }
+  
+  input[type="file"]::after {
+    position: absolute;
+    pointer-events: none;
+    top: 11px;
+    left: 40px;
+    color: #0964b0;
+    content: "Upload File";
+  }
+  
+  /* ------- From Step 1 ------- */
+  
+  /* file upload button */
+  input[type="file"]::file-selector-button {
+    border-radius: 4px;
+    padding: 0 16px;
+    height: 40px;
+    cursor: pointer;
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.05);
+    margin-right: 16px;
+    transition: background-color 200ms;
+  }
+  
+  /* file upload button hover state */
+  input[type="file"]::file-selector-button:hover {
+    background-color: #f3f4f6;
+  }
+  
+  /* file upload button active state */
+  input[type="file"]::file-selector-button:active {
+    background-color: #e5e7eb;
+  }
+  
+  /* ------------------------ */
+  
+  /* default boilerplate to center input */
+  body {
+    min-height: 100vh;
+    max-width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5vmax;
+    box-sizing: border-box;
+  }
+
+  .upload-container {
+    width: 150px;
+    height: 120px;
+    object-fit: contain;
+    display: flex;
+    justify-content: left;
+    flex-direction: column;
+    cursor: pointer;
+    
+  }
+  .upload-success-animation {
+    color: green;
+    font-weight: bold;
+    margin-left: 10px;
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .upload-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .upload-container span {
+    color: #555;
+    font-size: 14px;
+  }
+  
+  .file-details {
+    font-size: 14px;
+    color: #333;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+  }
+  
+  .upload-container {
+    width: 600px;
+}
+
+.drop-zone {
+  width: 100%;
+  height: 100px;
+  border: 2px dotted #ef7f1a;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  position: relative;
+  
+}
+
+.drop-text {
+  font-size: 16px;
+  color: #ef7f1a;
+  text-align: center;
+  margin-right: 15px;
+}
+
+.file-input {
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.browse-btn {
+  background-color: #ef7f1a;
+  color: #fff;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}

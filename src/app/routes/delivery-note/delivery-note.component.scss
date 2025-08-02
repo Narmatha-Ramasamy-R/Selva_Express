@@ -1,0 +1,134 @@
+.error-message{
+    color: red;
+}
+.card {
+    border-radius: 10px;
+  }
+  
+  .card-header {
+    text-align: center;
+    font-weight: bold;
+  }
+  
+  .table {
+    margin-bottom: 0;
+  }
+  thead{
+    background-color: #DE200B;
+
+  }
+  
+  th{
+    color: white!important;
+    white-space: nowrap;
+  }
+  /* Add styling for the selected row */
+.selected-row {
+    background-color: rgb(226, 221, 221);
+    color: white; /* Optional: Change text color for better readability */
+    cursor: pointer;
+  }
+  
+.txcolor {
+  
+  color: white;
+} 
+.bg2{
+  height: 30px;
+  background-color: wheat;
+  border-radius:5px;
+  border: 1px solid black;
+}
+button:hover{
+  background-color: white;
+  border-color: green;
+  color: rgb(107, 129, 226);
+}
+button{
+  border-radius: 0px;
+}
+.bg1{
+  background-color: yellow;
+  border: 2px solid red;
+  color: red;
+}
+// fieldset{
+//   border: 1px solid black;
+// }
+input,label,.btn-outline-secondary,textarea{
+  zoom: 80%;
+}
+// tbody {
+//   display: block;
+//   height: 95px;
+//   overflow: auto;
+// }
+// thead, tbody tr {
+//   display: table;
+//   width: 100%;
+//   table-layout: fixed;
+// }
+th{
+padding: 7px !important;
+}
+.track_det td{
+font-size: 13px !important;
+}
+.timeline {
+  border-left: 3px solid #727cf5;
+  border-bottom-right-radius: 4px;
+  border-top-right-radius: 4px;
+  background: rgba(114, 124, 245, 0.09);
+  margin: 0 auto;
+  letter-spacing: 0.2px;
+  position: relative;
+  line-height: 1.4em;
+  font-size: 1.03em;
+  padding: 5px;
+  list-style: none;
+  text-align: left;
+  max-width: 50%;
+}
+small{
+font-weight: bold;
+color: black;
+}
+
+.tbl-fixed
+{
+overflow-x: scroll;
+overflow-y: scroll;
+height: fit-content;
+max-height: 60vh;
+// margin-top: 40px;
+}
+.tic_det{
+color:#DE200Bdc;
+font-family: 'Times New Roman', Times, serif;
+}
+
+#labelfnt{
+  font-family:'Times New Roman', Times, serif;
+}
+  label{
+    color: #0E2A52!important;
+  }
+
+  #inputdecs[disabled] { background-color:yellow; }
+// input[disabled] { background-color:rgb(214, 214, 207); }
+
+  input,textarea,select{
+    // height: 84%;
+   border-color: #FAE71E;
+  //  font-size: 10.5px;
+   font-family: 'Times New Roman', Times, serif;
+  // font-weight: bolder;    color: #1E2952;
+  }
+  input:focus,textarea:focus,select:focus{
+    // height: 84%;
+   border-color: red;
+   box-shadow: #DE200B;
+  //  font-size: 10.5px;
+   font-family: 'Times New Roman', Times, serif;
+  // font-weight: bolder;    color: #1E2952;
+  }

@@ -1,0 +1,128 @@
+<form [formGroup]="valForm" class="form-validate mb-3" role="form" name="registerForm" novalidate="">
+  <div>
+  <label class="d-flex justify-content-sm-center" id="man">HWB ALLOCATION</label>
+ </div>
+   <div class="card card-default">
+  <div class="card-body" style="margin-top: 1px;">
+     
+     <div class="form-row">
+       <div class="col-lg-4 mb-3">
+         <label class="sz">Branch Name</label>
+         <select class="custom-select" formControlName="receivingPointId" (change)="getBranchBasedClient(valForm.value.receivingPointId)" style="border-color: #1899c0;" 
+         #bra_ch (keydown.enter)="billing.focus()" autofocus>
+           <option *ngFor="let branch of branchname" value="{{branch.locationId}}">{{branch.locationName}}</option>      
+           </select>
+       </div>
+       <div class="col-lg-4 mb-3">
+         <label class="sz">Billing client</label>
+         <select class="custom-select" formControlName="clientId" style="border-color: #1899c0;"
+          #billing (keydown.enter)="sta_no.focus()">
+           <option *ngFor="let billing of client " value="{{billing.clientId}}">{{billing.clientName}}</option>     
+           </select>
+       </div>
+       <div class="col-lg-4 mb-3">
+         <label class="sz">Starting Number</label>
+         <input type="text" class="form-control" formControlName="startingAwbNo" style="border-color: #DE200B;"
+          #sta_no (keydown.enter)="iss_qua.focus()">
+       </div>  
+       <div class="col-lg-4 mb-3">
+         <label class="sz">Issue Quantity</label>
+         <input type="text" class="form-control" formControlName="issuingPointIds" 
+         style="border-color: #DE200B;" #iss_qua (keydown.enter)="ending_number();end_no.focus()">
+       </div>
+       <div class="col-lg-4 mb-3">
+         <label class="sz">Ending Number</label>
+         <input type="text" class="form-control" formControlName="endingAwbNo" 
+         style="border-color: #DE200B;" #end_no (keydown.enter)="tot_ava.focus()" value="{{endin_no}}">
+       </div>
+       <div class="col-lg-4 mb-3">
+         <label class="sz">Total Available AWB</label>
+         <input type="text" class="form-control" formControlName="totalNumberofLeaf"
+          style="border-color: #DE200B;" #tot_ava (keydown.enter)="add.focus()">
+       </div>
+       </div>
+       <div class="form-row">    
+         <div class="col-lg-12" style="text-align: center;">  
+           <button class="btn btn-success" type="button" (click)="insertcnoteEntry(valForm.value)" [ngClass]="{'bnt-hide': btn !=='2'}" 
+           [disabled]="btn !=='2'" #add>ADD<i class="fa fa-spinner fa-spin" *ngIf="savespin"></i></button>&nbsp;
+           <button class="btn btn-danger" type="button" (click)="deletecnoteEntry()"  [ngClass]="{'bnt-hide': btn !=='1'}"
+           [disabled]="btn !=='1'">DELETE</button>&nbsp;
+           <button class="btn btn-danger" type="button" (click)="reset()">CLEAR</button>&nbsp;
+           <button class="btn btn-danger" type="button" (click)="single.show();get_report()">REPORT</button>&nbsp;
+           <button class="btn btn-info" type="button" (click)="export()">EXPORT</button>
+         </div>
+         </div>
+       </div>
+       </div>
+       <div class="card card-default">
+         <div class="card card-body">
+         <div class="table-responsive"  id="overflow">
+           <table class="table table-striped table-bordered table-hover">
+             <thead class="table table-striped table-bordered" id="customers"  style="background-color: #DE200B;">
+                 <tr>
+                   <th class="th2" style="color:white">SNO</th>
+                   <th class="th2" style="color:white">BRANCH</th>
+                   <th class="th2"style="color:white">STARTINGAWBNO</th>
+                   <th class="th2" style="color:white">ENDINGAWBNO</th>
+                   <th class="th2" style="color:white">STOCK&nbsp;AWB</th>
+                   <th class="th2" style="color:white">ClientName</th>
+                   <th class="th2" style="color:white">TOTALNUMBER&nbsp;LEAF</th>
+                   <th class="th2" style="color:white">ISSUE&nbsp;DATE</th>
+                   <th class="th2" style="color:white">ISSUEPOINTNAME</th>                
+                   </tr>
+                </thead>
+                <tbody *ngFor=" let hawb of hawb; let i=index">
+                 <tr>
+                   <td (click)="edit(hawb)">{{i+1}}</td>
+                   <td (click)="edit(hawb)">{{hawb.receivngPointName}}</td>
+                   <td (click)="edit(hawb)">{{hawb.startingAwbNo}}</td>
+                   <td (click)="edit(hawb)">{{hawb.endingAwbNo}}</td>
+                   <td (click)="edit(hawb)">{{hawb.stock}}</td>
+                   <td (click)="edit(hawb)">{{hawb.clientName}}</td>
+                   <td (click)="edit(hawb)">{{hawb.totalNumberofLeaf}}</td>
+                   <td (click)="edit(hawb)">{{hawb.issuedate}}</td>
+                   <td (click)="edit(hawb)">{{hawb.issuePointName}}</td>              
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                </div>
+                </div>
+   <div class="modal fade" bsModal #single="bs-modal" tabindex="-1" role="dialog" aria-labelledby="myBigModalLabel"
+   aria-hidden="true">
+   <div class="modal-dialog modal-xl">
+       <div class="modal-content">
+           <div class="modal-header">    
+               <button type="button" class="close" data-dismiss="modal" (click)="single.hide()">&times;</button>
+           </div>
+           <div class="card">
+     <label style="text-align: center;font-size: 35px;color:white;background-color: #DE200B">stock report</label>
+          </div>
+           <!-- <div class="card card-default"> -->
+               <div class="modal-body">
+                   <div class="table-responsive" id="overflow" style="height: 800px;">
+                       <table class="table table-striped table-bordered  ">
+                        <thead style="background-color: #DE200B">
+                               <tr >
+                                   <th class="th2">SI.No</th>
+                                   <th class="th2">BRANCH or Booking Agent Name</th>
+                                   <th class="th2">Available Stock</th>
+                               </tr>
+                           </thead>
+                           <tbody *ngFor="let report of report; let i=index">
+                               <tr>
+                                   <td>{{report.seriallNo}}</td> 
+                                  <td>{{report.pointName}}</td>
+                                   <td>{{report.stock}}</td>    
+                               </tr>
+                           </tbody>
+                       </table>
+                   </div>
+                   <button class="btn btn-success" type="button" (click)="report_export()">EXPORT</button>
+               </div>
+           <!-- </div> -->
+       </div>
+   </div>
+ </div> 
+ 
+ </form>

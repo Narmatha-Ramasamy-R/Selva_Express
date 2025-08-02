@@ -1,0 +1,190 @@
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+<div class="card car-default">
+  <div class="form-row">
+    <div class="col-lg-12">
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+        <div class="row" id="head">
+          <div class="col-lg-5"></div>
+          <div class="col-lg-4">
+            <p>DIRECT DELIVERY ENTRY</p>
+          </div>
+          <div class="col-lg-3"></div>
+        </div>
+        <div class="form-row" >
+          <div class="col-lg-12">
+            <div class="form-row">
+              <div class="col-lg-3">
+                <label>AWB NO</label>
+                <input type="text" class="form-control" type="text" formControlName="invoiceNumber" (keydown.enter)="get_direct_flagone();mf_no_fo.focus()" autofocus>
+              </div>
+              <div class="col-lg-3">
+                <label>MF NO</label>
+                <input class="form-control" type="text" formControlName="manifest_no" style="color: red;" (keydown.enter)="deliverydate_fo.focus()" #mf_no_fo>
+              </div>
+              <div class="col-lg-3">
+                <label>DELIVERY DATE</label>
+                <input class="form-control" type="date" formControlName="manifest_date" (keydown.enter)="deliverytime_fo.focus()" #deliverydate_fo>
+              </div>
+              <div class="col-lg-3">
+                <label>DELIVERY TIME</label>
+                <input class="form-control" type="time" formControlName="manifest_time" (keydown.enter)="status_fo.focus()" #deliverytime_fo>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-lg-6">
+                <label>STATUS</label>
+                <select class="custom-select" formControlName="operationTypeId" (keydown.enter)="remarks_fo.focus()" #status_fo>
+                  <option *ngFor="let starus of starus" value="{{starus.ctn_status_id}}">{{starus.tracking_status}}</option>
+                </select>
+              </div>
+              <div class="col-lg-6">
+                <label>REMARKS</label>
+                <input type="text" class="form-control" type="text" formControlName="receiverName" (keydown.enter)="update_fo.focus()" #remarks_fo>
+              </div>
+            </div>
+            <br>
+            <div class="form-row">
+              <div class="col-lg-12" style="margin-left: 600px;">
+                <button class="btn btn-danger" type="button" (click)="update_direct_delivery(valForm.value)" #update_fo>UPDATE</button>&nbsp;&nbsp;
+                <button class="btn btn-danger" type="button" (click)="reset()">EXIT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br>
+        <form [formGroup]="detailForm" class="form-validate" role="form" name="registerForm">
+        <div class="form-row" style="margin-top: -1rem;">
+          <div class="col-lg-6">
+            <div class="card card-default">
+              <div class="card-body" style="background-color: rgb(216, 235, 252);">
+                <div class="form-row">
+                  <div class="col-lg-3">
+                    <label style="font-size: 20px;">Client</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input class="form-control" formControlName="clientName" readonly>
+                  </div>
+                
+                </div>&nbsp;
+                <div class="form-row" id="spacing">
+                  <div class="col-lg-3">
+                    <label style="font-size: 20px;">Addres</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <textarea class="form-control" type="text" formControlName="address" readonly></textarea>
+                  </div>
+                </div>&nbsp;
+                <!-- <div class="form-row" id="spacing">
+                  <div class="col-lg-3">
+                    <label style="font-size: 20px;">Street</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input class="form-control" formControlName="address">
+                  </div>
+                </div>&nbsp; -->
+                <div class="form-row" id="spacing">
+                  <div class="col-lg-3">
+                    <label style="font-size: 20px;">City</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input class="form-control" formControlName="consignor_city" readonly>
+                  </div>
+                </div>&nbsp;
+                <div class="form-row" id="spacing">
+                  <div class="col-lg-3">
+                    <label style="font-size: 20px;">Email</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input class="form-control" readonly>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card card-default">
+              <div class="card-body" style="background-color: rgb(216, 235, 252);">
+                <div class="form-row">
+                  <div class="col-lg-3">
+                    <label style="font-size: 20px;">Booking Date</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input class="form-control" type="date" formControlName="invoiceDate" readonly>
+                  </div>
+
+                </div>&nbsp;
+                <div class="form-row" id="spacing">
+                  <div class="col-lg-3">
+                    <label style="font-size: 20px;">Addres</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <textarea class="form-control" type="text" formControlName="receiverAddress" readonly></textarea>
+                  </div>
+                </div>&nbsp;
+                <!-- <div class="form-row" id="spacing">
+                  <div class="col-lg-3">
+                    <label style="font-size: 20px;">Street</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input class="form-control">
+                  </div>
+                </div>&nbsp; -->
+                <div class="form-row" id="spacing">
+                  <div class="col-lg-3">
+                    <label style="font-size: 20px;">City</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input class="form-control" type="text" formControlName="receiverDistrictName" readonly>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+  <div class="card card-default" style="margin-top: -1rem;">
+    <div class="card-body" style="background-color: rgb(215, 217, 219);">
+      <div class="form-row">
+        <div class="col-lg-3">
+          <label style="font-size: 20px;">Type</label>
+          <input class="form-control" readonly>
+        </div>
+        <div class="col-lg-3">
+          <label style="font-size: 20px;">B.Mode</label>
+          <input class="form-control" type="text" formControlName="transit_type_name"  readonly>
+        </div>
+        <div class="col-lg-3">
+          <label style="font-size: 20px;">M.Mode</label>
+          <input class="form-control" type="text" value="{{mode}}" readonly>
+        </div>
+        <div class="col-lg-3">
+          <label style="font-size: 20px;">Pkgs</label>
+          <input class="form-control" type="text" formControlName="totalCarton" readonly>
+        </div>
+        </div>
+        <div class="form-row">
+          <div class="col-lg-3">
+            <label style="font-size: 20px;">B.Weight</label>
+            <input class="form-control" type="text" formControlName="totalWeight" readonly>
+          </div>
+          <div class="col-lg-3">
+            <label style="font-size: 20px;">M.Weight</label>
+            <input class="form-control" type="text" formControlName="totalWeight" readonly>
+          </div>
+          <div class="col-lg-3">
+            <label style="font-size: 20px;">Payment Mode</label>
+            <input class="form-control" formControlName="paymentMode" readonly>
+          </div>
+          <div class="col-lg-3">
+            <label style="font-size: 20px;">Amount</label>
+            <input class="form-control" formControlName="paymentAmount" readonly>
+          </div>
+          </div>
+        </div>
+        </div>
+      </form>
+      </div>
+    </div>
+  </div>
+</div>
+</form>

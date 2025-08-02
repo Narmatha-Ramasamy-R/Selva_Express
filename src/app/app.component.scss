@@ -1,0 +1,157 @@
+// import { Component, OnInit } from '@angular/core';
+// import { PopupManager } from 'ng6-popup-boxes';
+// import { FormGroup, FormBuilder, Validators, FormControl, ValidatorFn } from '@angular/forms';
+// import { ToastrManager } from 'ng6-toastr-notifications';
+// import { PlaceService } from '../../ST_service/place.service';
+// @Component({
+//   selector: 'app-operationtask',
+//   templateUrl: './operationtask.component.html',
+//   styleUrls: ['./operationtask.component.scss']
+// })
+// export class OperationtaskComponent implements OnInit {
+//   valForm: FormGroup;
+//   // country:any;
+//   // transit1
+//   // state
+//   // port
+//   state
+//    region
+//   dist
+//   area
+//   areanot
+//   delivery
+//   // curency
+//   // array
+//   // val
+//   // btn
+//   // operational_area_id:any;
+//   constructor(  public service: PlaceService,  fb: FormBuilder,public popupManager: PopupManager, public toastr: ToastrManager, ) {
+//     this.valForm = fb.group({ 
+//       'transit_type':[null,Validators.required],
+//       'destination_country':[null,Validators.required],
+//       'custom_port':[null,Validators.required],
+//       'state_name':[null,Validators.required],
+//       'region':[null,Validators.required],
+//       'weight_limit':[null,Validators.required],
+//       'invoice_amount_limit':[null,Validators.required],
+//       'currency':[null,Validators.required],
+//       'opfac_name':[null,Validators.required],
+//       'print_title':[null],
+//       'opfac_id':[null,Validators.required] ,
+//       'operational_area_id' :[null,Validators.required]
+//   })
+
+//    }
+
+//   ngOnInit() {
+// //     this.btn='2';
+
+// //     this.getcountry();
+// //     this.gettransit1();
+// //  this.getport();
+// //  this.getcurency();
+// //  this.gettables();
+// this.getregions();
+// this.getstate();
+// this.getdistrict();
+//   this. getarea(); 
+//   this.getareanot(); 
+//   this.getdelivery();
+//   }
+// //   getcountry(){
+// //     this.service.get_country().subscribe(get_data=>{
+// //       this.country =get_data['data'];
+// //     })
+// //   }
+// //   gettransit1()
+// //   {
+
+// //     this.service.get_transit().subscribe(get_data => {
+// //      this.transit1 = get_data['data'];
+// //    })
+// //  }
+// //  getstates(value){
+// //   this.service.get_state(value).subscribe(data => {
+// //     this.state = data['data']
+// //     console.log(this.state)
+   
+// // })
+// // }
+// // getregion(value){
+// //   this.service.get_region(value).subscribe(data => {
+// //     this.region = data['data']
+// //     console.log(this.region)
+   
+// // })
+// // }
+// // getport(){
+// //   this.service.get_port('-1').subscribe(data => {
+// //     this.port = data['data']
+// //     console.log(this.port)
+   
+// // })
+// // }
+// // getcurency(){
+// //   this.service.get_curency().subscribe(data => {
+// //     this.curency = data['data']
+    
+// //     console.log(this.curency)
+   
+// // })
+// // }
+// // insertname($ev,value:any){ 
+ 
+// //   this.service.insert(value).subscribe(res1=>{
+// //     if(res1['code'] == '200'){
+// //       this.toastr.successToastr('Successfully Added.', 'Success!');
+
+// //      this.gettables();
+// //          } 
+// //      else{
+// //      this.toastr.errorToastr('Failed');
+// //      }           
+     
+// //      });        
+// // }
+// // reset() {
+// //   this.valForm.reset();
+// // }
+// // updates(item){
+// //   console.log(item)
+// //   this.service.update(item).subscribe(data => {
+  
+
+// //     if(data['code'] == '200'){
+    
+// //       this.toastr.successToastr('Successfully Added.', 'Success!');
+// //       this.gettables();
+// //    this.reset()
+// // }
+// //     else {
+      
+// //       this.toastr.errorToastr('Failed',);
+// //       }
+    
+// //   });
+// //  }
+// //  gettables(){
+// //   this.service.gettable().subscribe(data => {
+// //     this.val = data['data']
+// //     console.log(this.val)
+   
+// // })
+// //  }
+// //  edit(id){
+// //   this.btn="1";
+// //  console.log(id)
+// //   // this.valForm.controls['transit_type'].setValue(id.country_code);
+// //   this.valForm.controls['destination_country'].setValue(id.country_code);
+// //   this.valForm.controls['custom_port'].setValue(id.custom_port);
+// //   this.valForm.controls['state_name'].setValue(id.deli…
+
+
+.resize-handle {
+    background-color: #ccc;
+    cursor: col-resize;
+  }
+  

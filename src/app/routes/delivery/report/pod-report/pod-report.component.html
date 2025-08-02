@@ -1,0 +1,124 @@
+<form [formGroup]="valForm" class="form-validate mb-3" role="form" name="registerForm" novalidate="">
+  <div class="card card-default">
+      <div class="card-body">
+        <div>
+      <label class="d-flex justify-content-sm-center" id="man">POD REPORT</label>
+  </div>
+  <div class="form-row">
+    <div class="col-lg-4">   
+        <label style="font-size: 20px;color:black;font-weight: bold;" >FROM DATE</label>
+        <input type="date" class="form-control"  style="border-color: #DE200B;" formControlName="fromDate" >
+    </div>
+    <div class="col-lg-4">
+        <label style="font-size: 20px;color:black;font-weight: bold;">DESTINATION</label>
+        <select  class="custom-select" 
+        formControlName="destinationId" style="border-color: #DE200B;">
+        <option value="-1">ALL</option>
+          <option *ngFor="let desti of desti"  value="{{desti.destinationId}}">{{desti.destinationName}}</option>   
+        </select> 
+    </div>
+    <div class="col-lg-4">
+      <label style="font-size: 20px;color:black;font-weight: bold;">DRS</label>
+  
+    <select  class="custom-select"  style="border-color: #DE200B;" formControlName="drs">
+      <option value="-1">ALL</option> 
+      <option>DRS DONE</option> 
+      <option>DRS NOT DONE</option>   
+    </select> 
+  </div>
+  
+    <div class="col-lg-4">
+       
+        <label style="font-size: 20px;color:black;font-weight: bold;">TO DATE</label>
+    
+        <input type="date" class="form-control"  
+        style="border-color: #DE200B;" formControlName="toDate">
+    </div>
+    <div class="col-lg-4">
+        <label style="font-size: 20px;color:black;font-weight: bold;">ORIGIN</label>
+        <select  class="custom-select" 
+        formControlName="originId" style="border-color: #DE200B;">
+        <option value="-1">ALL</option>
+          <option *ngFor="let ori of ori"  value="{{ori.originId}}">{{ori.originName}}</option>   
+        </select> 
+    </div>
+    <div class="col-lg-4">
+      <label style="font-size: 20px;color:black;font-weight: bold;">DELIVERY ENTRY</label>
+      <select  class="custom-select"  style="border-color: #DE200B;" formControlName="deliveryReport">
+        <option value="-1">ALL</option> 
+        <option>DELIVERY DONE</option> 
+        <option>DELIVERY NOT DONE</option>   
+      </select> 
+  </div>
+  
+  <div class="col-lg-4">
+                     
+    <label style="font-size: 20px;color:black;font-weight: bold;" >Organization</label>
+    <select  class="custom-select" formControlName="organizationId" style="border-color: #DE200B;">
+      <option value="-1">ALL</option>
+      <option *ngFor="let org of organization"  value="{{org.organizationId}}">{{org.organizationName}}</option>   
+    </select>
+  </div>
+  <div class="col-lg-4">                 
+    <label style="font-size: 20px;color:black;font-weight: bold;" >BRANCH SCAN</label>
+    <select  class="custom-select"  style="border-color: #DE200B;" formControlName="branchInscan">
+      <option value="-1">ALL</option> 
+      <option>BRANCH INSCAN</option> 
+      <option>NOT BRANCH INSCAN</option>   
+    </select> 
+  </div>
+  <div class="col-lg-4">                  
+    <label style="font-size: 20px;color:black;font-weight: bold;" >POD</label>
+    <select  class="custom-select"  style="border-color: #DE200B;" formControlName="pod">
+      <option value="-1">ALL</option> 
+      <option>POD UPDATED</option> 
+      <option >POD NOT UPDATED</option>   
+    </select>
+  </div>
+  </div><br>
+  <div class="form-row">
+    <div class="col-lg-12" style="text-align:center;">  
+      <button class="btn btn-success" type="button" (click)="getpodtable()">SEARCH</button>&nbsp;
+      <button class="btn btn-danger" type="button" (click)="export()">EXPORT</button>&nbsp;
+    </div>
+    </div>
+    <br>
+    <div class="card card-default">
+      <div class="card card-body">
+      <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover">
+          <thead class="table table-striped table-bordered" id="customers" style="background-color: #DE200B;">
+            <tr>
+              <th class="th2" style="color:rgb(255, 255, 255)">S NO</th>
+              <th class="th2" style="color:white">CONSIGNOR NAME</th>
+              <th class="th2"style="color:white">INVOICE NO</th>
+              <th class="th2" style="color:white">INVOICE DATE</th>
+              <th class="th2" style="color:white">DESTINATION</th> 
+              <th class="th2" style="color:white">TOTAL PCS</th> 
+              <th class="th2" style="color:white">TOTAL WEIGHT</th> 
+              <th class="th2" style="color:white">MANIFEST NO</th> 
+              <th class="th2" style="color:white">DELIVERY STATUS</th> 
+              <th class="th2" style="color:white">POD STATUS</th> 
+              </tr>
+           </thead>
+           <tbody>
+            <tr *ngFor="let table of table;let i=index">
+              <td>{{i+1}}</td>
+              <td>{{table.senderName}}</td>
+              <td>{{table.invoiceNo}}</td>
+              <td>{{table.invoiceDate}}</td>
+              <td>{{table.destinationName}}</td>
+              <td>{{table.totalPcs}}</td>
+              <td>{{table.totalWeight}}</td>
+              <td>{{table.manifestNo}}</td>
+              <td>{{table.invoiceStatus}}</td>
+              <td>{{table.podStatus}}</td>
+            </tr>
+           </tbody>
+           </table>
+           </div>
+           </div>
+           </div>
+      </div>
+      </div>
+    </form>

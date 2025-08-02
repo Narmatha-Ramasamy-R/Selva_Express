@@ -1,0 +1,144 @@
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+  <div class="form-row">
+    <div class="col-lg-12">
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+        <div class="row" id="head">
+          <div class="col-lg-4"></div>
+          <div class="col-lg-4">
+            <p style="font-size: 22px;">VENDOR WEIGHT UPDATE</p>
+          </div>
+          <div class="col-lg-4"></div>
+        </div>
+        <br>
+        <div class="form-row">
+          <div class="col-lg-8">
+            <div class="form-row">
+              <div class="col-sm-4">
+                <label>From Date</label>
+                <input type="date" class="form-control" formControlName="from_date" #fromdate (keydown.enter)="to_date.focus()">
+              </div>
+              <div class="col-sm-4">
+                <label>To date</label>
+                <input type="date" class="form-control" formControlName="to_date" #to_date (keydown.enter)="origin_b.focus()">
+             </div>
+             <div class="col-sm-4">
+              <label>awb_type</label>
+              <select class="custom-select" formControlName="awb_type" #origin_b>
+                <option value="-1">ALL</option>
+                <option *ngFor="let get_alpha of get_alpha">{{get_alpha.awb_type}}</option>
+              </select>
+           </div>
+             </div>
+             </div>
+             </div>
+<br>
+<!-- button -->
+
+
+
+
+  <div class="form-row" style="text-align: center;">
+    <div class="form-group col-md-12">
+      <button class="btn btn-danger" type="button" (click)="get_excel()">Search</button>&nbsp;&nbsp;
+      <button class="btn btn-danger" type="button" (click)="export()">Export</button>&nbsp;&nbsp;
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="card card-default">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-lg-9 mb-3"></div>
+        <div class="col-lg-3 mb-3"> 
+       <!-- <input type="text"   placeholder="Search here" class="form-control"> -->
+        </div>
+    </div> 
+      <div class="table-responsive">
+        <table class="table  table-bordered table-hover">
+          <thead style="background-color: #DE200B;top: 0;position: sticky;">
+            <tr>
+              <th class="th2" style="width: 5%;">Sl No</th>
+              <th class="th2" style="width: 20%" >awb_date</th>
+              <th class="th2" style="width: 20%" >awb_no</th>
+              <th class="th2" style="width: 20%" >awb_type</th>
+              <th class="th2" style="width: 20%" >ref_no</th>
+              <th class="th2" style="width: 20%" >Product</th>
+              <th class="th2" style="width: 20%" >Mode</th>
+
+              <th class="th2" style="width: 20%" >vendor_Wgt</th>
+
+              <th class="th2" style="width: 20%" >vendor_amt</th>
+            
+             
+            </tr>
+          </thead>
+          <tbody *ngFor="let excel_type of excel_type,let i=index">
+            <tr style="white-space: nowrap!important;"   [ngStyle]="{'background-color':rowcolor == i ? 'lightblue' : 'white' }"  (click)="TableColor(i)">
+              <td style="width: 5%;">{{i+1}}</td>
+              <td >{{excel_type.awb_date}}</td>
+              <td >{{excel_type.awb_no}}</td>
+             
+              <td >{{excel_type.awb_type}}</td>
+              <td >{{excel_type.ref_no}}</td>
+              <td >{{excel_type.prd}}</td>
+              <td >{{excel_type.mod}}</td>
+              <td >{{excel_type.vendor_wt}}</td>
+
+            
+              
+              <td >{{excel_type.vendor_amt}}</td>
+
+            
+              
+              
+             
+
+             
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+             </div>
+             </div>
+             </div>
+             </form>
+             

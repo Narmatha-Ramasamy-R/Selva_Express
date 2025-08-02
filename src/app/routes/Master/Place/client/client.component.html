@@ -1,0 +1,288 @@
+  <form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+    <div class="card card-default">
+    <div class="card-body">
+    <div class="form-row">
+      <div class="col-sm-2">
+        <label class="required">Unit Name</label>
+        <select class="custom-select custom-select-sm" formControlName="branchId" #branch_n (keydown.enter)="cli_name.focus()">
+          <option *ngFor="let branch of branch" value="{{branch.originId}}">{{branch.originName}}</option>
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <label class="required">Client Name</label>
+        <input formControlName="originName" type="text" class="form-control" #cli_name
+          (keydown.enter)="cli_con.focus()">
+      </div>
+      <div class="col-sm-2">
+        <label class="required">Client Country</label>
+        <select class="custom-select custom-select-sm" formControlName="countryId" #cli_con
+          (keydown.enter)="cli_cod.focus()">
+          <option *ngFor="let country of country" value="{{country.countryId}}">{{country.countryName}}</option>
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <label class="required">Client Code</label>
+        <input formControlName="originCode" type="text" class="form-control" #cli_cod (keydown.enter)="insert_clint_code()">
+      </div>
+      <div class="col-sm-2">
+        <label class="required">Client State</label>
+        <select class="custom-select custom-select-sm" formControlName="stateId" #cli_state
+          (keydown.enter)="cli_city.focus()">
+          <option *ngFor="let state of state" value="{{state.deliveryStateId}}">{{state.deliveryStateName}}</option>
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <label>Client City</label>
+        <input formControlName="clientCity" type="text" class="form-control" #cli_city
+          (keydown.enter)="addres_1.focus()">
+      </div>
+      <div class="col-sm-2">
+        <label>Address</label>
+        <textarea formControlName="address" type class="form-control" #addres_1
+          (keydown.enter)="cli_pin.focus()"></textarea>
+      </div>
+      <div class="col-sm-2">
+        <label>Client Pincode</label>
+        <input formControlName="pincode" type="text" class="form-control" #cli_pin (keydown.enter)="own_em.focus()">
+      </div>
+      <div class="col-sm-2 tolowercase">
+        <label>Customer Email</label>
+        <input formControlName="emailId" type="text" class="form-control" #own_em (keydown.enter)="contc_f.focus()">
+      </div>
+      <div class="col-sm-2">
+        <label>Contact No</label>
+        <input formControlName="contactNo" type="text"  maxlength="10" minlength="10" (input)="validateNumber($event)"
+        class="form-control" #contc_f
+          (keydown.enter)="act_sta.focus()">
+      </div>
+      <div class="col-sm-2">
+        <label>Active_Status</label>
+        <select class="custom-select custom-select-sm" formControlName="activeStatus" #act_sta
+          (keydown.enter)="org_nam.focus()">
+          <option value="YES">YES</option>
+          <option value="NO">NO</option>
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <label class="required">Company Name</label>
+        <select class="custom-select custom-select-sm" formControlName="organizationId" #org_nam
+          (keydown.enter)="op_email.focus()">
+          <option *ngFor="let origin of origin" value="{{origin.organizationId}}">{{origin.organizationName}}</option>
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <label>PAN No</label>
+        <input formControlName="panNo" type="text" class="form-control" #op_email (keydown.enter)="gst_no.focus()">
+      </div>
+      <div class="col-sm-2">
+        <label>GST No</label>
+        <input formControlName="gstNo" type="text" class="form-control" #gst_no (keydown.enter)="op_bal.focus()">
+      </div>
+      <div class="col-sm-2">
+        <label>Refered By</label>
+        <input class="form-control" #op_bal (keydown.enter)="use_n.focus()">
+          
+      </div>
+      <div class="col-sm-2">
+        <label class="required">Username</label>
+        <input formControlName="userName" type="text" class="form-control" #use_n (keydown.enter)="pass_n.focus()">
+      </div>
+      <div class="col-sm-2">
+        <label class="required">Password</label>
+        <input formControlName="password" type="text" class="form-control" #pass_n (keydown.enter)="awn_p.focus()">
+      </div>
+      <div class="col-sm-2">
+        <label>GST bill status</label>
+        <select class="custom-select custom-select-sm" formControlName="gstStatus" #awn_p
+          (keydown.enter)="web_f.focus()">
+          <option value="YES">YES</option>
+          <option value="NO">NO</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="col-sm-2">
+        <label>Web_Status</label>
+        <select class="custom-select custom-select-sm" formControlName="webStatus" #web_f
+          (keydown.enter)="pay_m.focus()">
+          <option value="YES">YES</option>
+          <option value="NO">NO</option>
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <label>Payment_Mode</label>
+        <select class="custom-select custom-select-sm" formControlName="paymentMode" #pay_m
+          (keydown.enter)="ad_3.focus()">
+          <option *ngFor="let paymode of paymode" value="{{paymode.paymentMode}}">{{paymode.paymentMode}}
+          </option>
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <label>FSC Amt</label>
+        <input class="form-control" formControlName="fsc_amt">
+      </div>
+      <div class="col-sm-2">
+        <label>TPC</label>
+        <!-- <div class="col-lg-8" style="text-align: center;"> -->
+          <div class="c-radio">
+            <label class="aa">
+              <input type="radio"  name="Clr" [(ngModel)]="searchtype"   style="border-color: #DE200B;" value="yes" formControlName="tpc">
+              <span class="fa fa-circle"></span>Yes</label>&nbsp;
+              <label  class="aa"  >
+                <input type="radio" name="Clr"  [(ngModel)]="searchtype"   style="border-color: #DE200B;" value="no" formControlName="tpc">
+                <span class="fa fa-circle"></span>No</label>                   
+          </div>
+        <!-- </div> -->
+      </div>
+      <div class="col-sm-2" *ngIf="searchtype == 'yes'">
+        <label>%</label>
+        <input class="form-control" formControlName="tpc_percent">
+      </div>
+      <div class="col-sm-2" *ngIf="searchtype == 'yes'">
+        <label>Agent Name(TPC)</label>
+        <input class="form-control" formControlName="tpc_name">
+      </div>
+      <div class="col-sm-2">
+        <label>Print AWB Weight&nbsp;</label>
+        <!-- <div class="col-lg-8" style="text-align: center;"> -->
+          <div class="c-radio">
+            <label class="aa">
+              <input type="radio"      style="border-color: #DE200B;" value="yes" formControlName="weight_to_add">
+              <span class="fa fa-circle"></span>Yes</label>&nbsp;
+              <label  class="aa"  >
+                <input type="radio"     style="border-color: #DE200B;" value="no" formControlName="weight_to_add">
+                <span class="fa fa-circle"></span>No</label>  
+        
+        
+        </div> 
+        <!-- </div> -->
+      </div>
+
+      <!-- <div class="form-row"> -->
+        <!-- <div class="col-sm-5">
+        <label >weight to be print in awb&nbsp;<span style="color:red">yes/No</span></label>&nbsp; 
+    
+        <div class="c-radio">
+          <label class="aa">
+            <input type="radio"  name="Clr" [(ngModel)]="searchtype"   style="border-color: #DE200B;" value="yes" formControlName="weight_to_add">
+            <span class="fa fa-circle"></span>Yes</label>&nbsp;
+            <label  class="aa"  >
+              <input type="radio" name="Clr"  [(ngModel)]="searchtype"   style="border-color: #DE200B;" value="no" formControlName="weight_to_add">
+              <span class="fa fa-circle"></span>No</label>  
+      
+      
+      </div>
+    </div> -->
+      <!-- </div> -->
+      <!-- </div> -->
+      
+      <div class="col-sm-6">
+        <label style="margin-left: -80%;">.</label><br>
+    <button class="btn btn-primary btn-sm" type="button" (click)="insert_client(valForm.value)" [disabled]="btn !=='2'"
+              [ngClass]="{'btnn-hide' : btn !=='2' }" #ad_3>Save</button>&nbsp;
+            <button class="btn btn-primary btn-sm" type="button" (click)="update_client(valForm.value)" [disabled]="btn !=='1'"
+              [ngClass]="{'btnn-hide' : btn !=='1' }">Update</button>&nbsp;
+            <button class="btn btn-primary btn-sm" type="button" (click)="delete()" [disabled]="btn !=='1'"
+              [ngClass]="{'btnn-hide' : btn !=='1' }">Delete</button>&nbsp;
+            <button class="btn btn-primary btn-sm" type="button" (click)="reset()">Cancel</button>&nbsp;
+          
+        </div>
+    </div>
+    </div>
+    </div>
+    <div class="card card-default" style="margin-top: -1rem;">
+    <div class="card-body">
+        <div class="form-row">
+          <div class="col-sm-2">
+            <label>Operation_Email</label>
+            <input formControlName="operationMail" type="text" class="form-control" (keydown.enter)="opn.focus()">
+          </div>
+          <div class="col-sm-2">
+            <label>CS_Email_id</label>
+            <input formControlName="csMail" type="text" class="form-control" #opn (keydown.enter)="biling_ff.focus()">
+          </div>
+          <div class="col-sm-2 tolowercase">
+            <label>Billing_Email</label>
+            <input formControlName="billingMail" type="text" class="form-control" #biling_ff (keydown.enter)="credit_ff.focus()">
+          </div>
+          <div class="col-sm-2">
+            <label>Credit_Days</label>
+            <input formControlName="creditDays" type="text" class="form-control" #credit_ff (keydown.enter)="contact_ppff.focus()">
+          </div>
+          <div class="col-sm-2">
+            <label>Contact_Person</label>
+            <input formControlName="contactPerson" type="text" class="form-control" #contact_ppff (keydown.enter)="op_ff.focus()">
+          </div>
+          <div class="col-sm-2">
+            <label>Opening_bal</label>
+            <input formControlName="openingBalance" type="text" class="form-control" #op_ff (keydown.enter)="op_bal_f.focus()" >
+          </div>
+          <div class="col-sm-2">
+            <label>Left_over_amt</label>
+            <input formControlName="lefAmt" type="text" class="form-control"  #op_bal_f (keydown.enter)="ove_amt_f.focus()">
+          </div>
+          <!-- <div class="col-sm-2">
+            <label>AWB_Prefix</label>
+            <input formControlName="originPrefix"  type="text" class="form-control"  #ove_amt_f (keydown.enter)="fix_ff.focus()">
+          </div> -->
+          <div class="col-sm-2">
+            <label>Total_Credit_Amt</label>
+            <input formControlName="totCreditAmt" type="text" class="form-control"  #fix_ff (keydown.enter)="credit_ffff.focus()">
+          </div>
+          <div class="col-sm-2">
+            <label>Credit_Lmt</label>
+            <input formControlName="creditLimit" type="text" class="form-control" #credit_ffff>
+          </div>
+          
+        </div>
+    </div>
+    </div>
+      <div class="card card-default" style="margin-top: -1rem;">
+        <div class="card-body">
+          <div class="table-responsive" id="overflow">
+            <table class="table table-striped table-bordered" id="customers">
+              <thead style="background-color: #216579;top: 0;position: sticky;">
+    
+                <tr>
+                  <th class="th1">S.No</th>
+                  <th class="th1">BranchName</th>
+                  <th class="th1">ClientName <input type="text" style="height: 22px;" placeholder="Search Here...." class="form-control" (keyup)="updatefilter($event)" [(ngModel)]="search_clear" [ngModelOptions]="{standalone: true}"></th>
+                  <th class="th1">Username</th>
+                  <th class="th1">Password</th>
+                  <th class="th1">ClientCode</th>
+                  <th class="th1">StateName</th>
+                  <th class="th1">Country</th>
+                  <th class="th1">Contact_Person</th>
+                  <th class="th1">PAN No</th>
+                  <th class="th1">GST No</th>
+                  <th class="th1">Credit_Lmt</th>
+                  <th class="th1">Payment_Mode</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let client of rowFilter, let i=index" (click)="edit(client)">
+                  <td>{{i+1}}</td>
+                  <td>{{client.branchName}}</td>
+                  <td>{{client.originName}}</td>
+                  <td>{{client.userName}}</td>
+                  <td>{{client.password}}</td>
+                  <td>{{client.originCode}}</td>
+                  <td>{{client.stateName}}</td>
+                  <td>{{client.countryName}}</td>
+                  <td>{{client.contactPerson}}</td>
+                  <td>{{client.panNo}}</td>
+                  <td>{{client.gstNo}}</td>
+                  <td>{{client.creditLimit}}</td>
+                  <td></td>
+    
+                </tr>
+              </tbody>
+            </table>
+          </div>
+    
+        </div>
+      </div>
+    </form>
+
+

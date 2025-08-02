@@ -1,0 +1,149 @@
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+  <div class="form-row">
+    <div class="col-lg-12">
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+        <div class="row text-center" id="head">
+          <div style="display: flex!important;justify-content: center!important;">
+            <p class="text-center" style="font-size: 22px;">DELIVERY PENDING REPORT</p>
+
+          </div>
+        </div>
+        <br>
+        <div class="form-row">
+          <div class="col-lg-12">
+            <div class="form-row">
+              <div class="col-lg-3">
+                <label>From Date</label>
+                <input type="date" class="form-control text-left" formControlName="fromdate" #fromdate
+                  (keydown.enter)="to_date.focus()">
+              </div>
+              <div class="col-lg-3">
+                <label>To date</label>
+                <input type="date" class="form-control text-left" formControlName="todate" #to_date
+                  (keydown.enter)="origin_b.focus()">
+              </div>
+              <div class="col-lg-3">
+                <label>awb_type</label>
+                <select class="custom-select " formControlName="awb_type" #origin_b>
+                  <option value="">-select-</option>
+                  <option value="-1">ALL</option>
+                  <option *ngFor="let get_alpha of get_alpha">{{get_alpha.awb_type}}</option>
+                </select>
+              </div>
+              <div class="col-lg-3">
+                <label>Mode </label>
+                <select class="custom-select" formControlName="mode" #origin_b>
+                  <option value="">-select-</option>
+                  <option value="-1">ALL</option>
+                  <option *ngFor="let servicetype of servicetype" value="{{servicetype.transitTypeId}}">
+                    {{servicetype.transitTypeName}}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br>
+        <!-- button -->
+
+
+
+
+        <div class="form-row" style="text-align: center;">
+          <div class="form-group col-md-12">
+            <button class="btn btn-danger" type="button" (click)="get_excel()">Search</button>&nbsp;&nbsp;
+            <button class="btn btn-danger" type="button" (click)="export()">PDF</button>&nbsp;&nbsp;
+            <button class="btn btn-danger" type="button" (click)="exportExcel()">EXCEL</button>&nbsp;&nbsp;
+            <div class="form-check d-inline-block">
+              <input class="form-check-input" type="checkbox" id="printReading" formControlName="checked">
+              <label class="form-check-label" for="printReading">
+                Want to Print Reading
+              </label>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div class="card card-default">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-lg-9 mb-3"></div>
+              <div class="col-lg-3 mb-3">
+                <!-- <input type="text"   placeholder="Search here" class="form-control"> -->
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover">
+                <thead style="background-color: #DE200B; top: 0; position: sticky;">
+                  <tr>
+                    <th class="th2" style="width: 5%;">Sl No</th>
+                    <th class="th2 " style="width: 20%;">Awb Type</th>
+                    <th class="th2" style="width: 20%;">Booked</th>
+                    <th class="th2" style="width: 20%;">Delivered</th>
+                    <th class="th2" style="width: 20%;">NON Delivered</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let excel_type of excel_type; let i = index" 
+                      [ngStyle]="{'background-color': rowcolor == i ? 'lightblue' : 'white' }" 
+                      (click)="TableColor(i)">
+                    <td style="width: 5%;">{{ i + 1 }}</td>
+                    <td class="text-left">{{ excel_type.awb }}</td>
+                    <td>{{ excel_type.booked }}</td>
+                    <td>{{ excel_type.delivered }}</td>
+                    <td>{{ excel_type.not_delivered }}</td>
+                  </tr>
+                  <!-- Summary Row -->
+                  <tr *ngIf="excel_type" style=" font-weight: bold;font-size: 15px;font-weight: bolder;">
+                    <td colspan="2">Total</td>
+                    <td>{{ booked }}</td>
+                    <td>{{ delivered }}</td>
+                    <td>{{ nonDelivered }}</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+</form>

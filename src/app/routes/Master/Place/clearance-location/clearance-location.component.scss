@@ -1,0 +1,23 @@
+.th2{
+    color: white;
+}
+#overflow {
+   
+
+    overflow: scroll;
+    border: 1px solid #ccc;
+  }      
+  .required:after {
+    content:" *";
+    color: red;
+    }
+    .siz{
+        font-size: 10px;
+        font-weight: lighter;
+    }
+    .btnn-hide{
+        color: black;
+        
+        background-color: rgb(190, 187, 187);
+        border: none;
+      }

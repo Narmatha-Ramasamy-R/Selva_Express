@@ -1,0 +1,384 @@
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+  <div class="form-row">
+    <div class="col-lg-12">
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+        <div class="row" id="head">
+          <div class="col-lg-5"></div>
+          <div class="col-lg-2">
+            <p style="font-size: 22px;">BULK AWB PRINT</p>
+          </div>
+          <div class="col-lg-5"></div>
+        </div>
+        <br>
+        <div class="form-row">
+          <div class="col-lg-6" >
+            <div class="row">
+             <div class="col-lg-6" >
+              <label class="font">Select Filter Type:</label>
+              <div class="form-check">
+                <input
+                  type="radio"
+                  id="awbwise"
+                  name="filterType"
+                  class="form-check-input"
+                  value="awbwise"
+                  (change)="filterChanged('awbwise')"
+                >
+                <label for="awbwise" class="form-check-label">AWB-wise</label>
+              </div>
+              <div class="form-check mb-4">
+                <input
+                  type="radio"
+                  id="datewise"
+                  name="filterType"
+                  class="form-check-input"
+                  value="datewise"
+                  (change)="filterChanged('datewise')"
+                >
+                <label for="datewise" class="form-check-label">Date-wise</label>
+              </div>
+            
+             <!-- <hr   style="font-weight: bold;border: 2px solid;"> -->
+             
+             </div>
+             <div class="col-lg-6">
+              <div *ngIf="filterType === 'datewise'" class="form-row">
+                <div class="col-sm-12">
+                  <label class="mb-0">From Date</label>
+                  <input type="date" class="form-control mt-0" formControlName="fromDate">
+                </div>
+                <div class="col-sm-12">
+                  <label class="mb-0">To Date</label>
+                  <input type="date" class="form-control mt-0" formControlName="toDate">
+                </div>
+              </div>
+          
+              <div *ngIf="filterType === 'awbwise'" class="form-row">
+                <div class="col-sm-12">
+                  <label class="mb-0">From AWB</label>
+                  <input type="text" class="form-control mt-0" formControlName="from_Awb">
+                </div>
+                <div class="col-sm-12">
+                  <label class="mb-0">To AWB</label>
+                  <input type="text" class="form-control mt-0" formControlName="to_Awb">
+                </div>
+              </div>
+              
+             </div>
+             <div class="row" style="padding-left: 15px;">
+              
+              <div class="col-lg-12">
+               
+                <div class="form-check">
+                  <input
+                    type="radio"
+                    id="allCustomer"
+                    name="clientType"
+                    value="AllCustomers"
+                    class="form-check-input"
+                    (change)="ClientfilterChanged('AllCustomers')"
+                    [checked]="clientType === 'AllCustomers'"
+                  >
+                  <label class="form-check-label">All Customer</label>
+                </div>
+                
+                <div class="form-check d-inline-block me-3">
+                  <input
+                    type="radio"
+                    id="selectCustomer"
+                    name="clientType"
+                    value="selectCustomer"
+                    class="form-check-input"
+                    (change)="ClientfilterChanged('selectCustomer')"
+                    [checked]="clientType === 'selectCustomer'"
+                  >
+                  <label class="form-check-label">Select Customer</label>
+                </div>
+                  <!-- <label >Customer Name</label> -->
+                 
+               
+                   
+                    <div   *ngIf="clientType === 'selectCustomer'" class="col-6 d-inline-block mx-1">
+                      <!-- <select  class="custom-select " formControlName="client_id">
+                        <option value="" disabled selected>-- Select Customer --</option>
+                        <option value="-1">ALL</option>
+                        <option *ngFor="let billingclient of billingclient" value="{{billingclient.originId}}">
+                          {{billingclient.originName}}
+                        </option>
+                      </select> -->
+                      <input 
+                      [typeaheadScrollable]="true" 
+                      [typeahead]="nation" 
+                      class="custom-select custom-select-sm" 
+                      type="text"
+                      [typeaheadMinLength]="0" 
+                      formControlName="client_id"   
+                      [(ngModel)]="originName"  
+                      (ngModelChange)="Customer_search($event)" 
+                      [typeaheadOptionField]="'originName'">
+                  
+
+                    </div>
+                    
+              </div>
+
+              
+              
+              <div class="row" style="padding-left: 30px;">
+                
+                  
+                    <label>AWB Type</label>
+                    <select type="text" class="custom-select" formControlName="awb_type">
+                      <option value="">-select-</option>
+                      <option value="-1">All</option>
+                      <option *ngFor="let data of getalphabet" value="{{data.awb_type}}">{{data.awb_type}}</option>
+                    </select>
+                  
+               
+              </div>
+              
+             </div>
+            </div>
+        
+            
+        
+             
+          </div>
+        
+          <div class="col-lg-6">
+            <div class="row">
+             <div class="col-lg-6">
+              <label>Select Print:</label>
+              <div class="form-check">
+                <input
+                  type="radio"
+                  id="st_print"
+                  value="st Print"
+                  name="TypeOfPrint"
+                  formControlName="TypeOfPrint"
+                  class="form-check-input"
+                  (change)="actionChanged('stPrint')"
+                />
+                <label for="st_print" class="form-check-label">ST Print</label>
+              </div>
+              <div class="form-check">
+                <input
+                  type="radio"
+                  id="st_sticker_print"
+                  name="TypeOfPrint"
+                  class="form-check-input"
+                  value="stStickerPrint"
+                  formControlName="TypeOfPrint"
+                  (change)="actionChanged('stStickerPrint')"
+                />
+                <label for="st_sticker_print" class="form-check-label">ST Sticker Print</label>
+              </div>
+              <div class="form-check">
+                <input
+                  type="radio"
+                  id="skydart_print"
+                  name="TypeOfPrint"
+                
+                  class="form-check-input"
+                  value="skydartPrint"
+                  formControlName="TypeOfPrint"
+                  (change)="actionChanged('skydartPrint')"
+                />
+                <label for="skydart_print" class="form-check-label">Company Print</label>
+              </div>
+          
+             </div>
+           <div class="col-lg-6">
+            <div *ngIf="actionType === 'stPrint' || actionType === 'stStickerPrint'" class="form-group">
+              <label>Select Type:</label>
+              <div class="form-check">
+                <input
+                  type="radio"
+                  id="skeleton_print"
+                  name="TypeOfSubPrint"
+                  formControlName="TypeOfSubPrint"
+                  class="form-check-input"
+                  value="skeletonPrint"
+                />
+                <label for="skeleton_print" class="form-check-label">Skeleton Print</label>
+              </div>
+              <div class="form-check">
+                <input
+                  type="radio"
+                  id="clr_print"
+                  name="TypeOfSubPrint"
+                  formControlName="TypeOfSubPrint"
+                  class="form-check-input"
+                  value="clrPrint"
+                />
+                <label for="clr_print" class="form-check-label">CLR Print</label>
+              </div>
+            </div>
+            <!-- <div  *ngIf="actionType === 'skydartPrint'">
+              <label>Select Company:</label>
+
+              <div class="form-check">
+                <input
+                  type="radio"
+                  id="skeleton_print"
+                  name="TypeOfSubPrint"
+                  formControlName="TypeOfSubPrint"
+                  class="form-check-input"
+                  value="2"
+                />
+                <label for="skeleton_print" class="form-check-label">Sky Dart</label>
+              </div>
+              <div class="form-check">
+                <input
+                  type="radio"
+                  id="clr_print"
+                  name="TypeOfSubPrint"
+                  formControlName="TypeOfSubPrint"
+                  class="form-check-input"
+                  value="1"
+                />
+                <label for="clr_print" class="form-check-label">Jp Express</label>
+              </div>
+              <div class="form-check">
+                <input
+                  type="radio"
+                  id="clr_print"
+                  name="TypeOfSubPrint"
+                  formControlName="TypeOfSubPrint"
+                  class="form-check-input"
+                  value="3"
+                />
+                <label for="clr_print" class="form-check-label">Shakthi Couriers</label>
+              </div>
+            </div> -->
+           </div>
+          </div>
+
+          </div>
+          
+        </div>
+        
+     
+        
+        
+        <br>
+        <!-- button -->
+
+
+
+        <div class="form-row" style="text-align: center;">
+          <div class="form-group col-md-12">
+            <!-- <button class="btn btn-primary" type="button" (click)="get_bulkInvoice(valForm.value)">Search</button>&nbsp;&nbsp; -->
+            <!-- <button class="btn btn-primary" type="button" (click)="PrintAll()">ST PRINT</button>&nbsp;&nbsp;
+            <button class="btn btn-primary mx-2" type="button" (click)="PrintSticker()">ST STICKER
+              PRINT</button>&nbsp;&nbsp;
+            <button class="btn btn-primary" type="button" (click)="PrintColorPrint()">ST COLOUR
+              PRINT</button>&nbsp;&nbsp; -->
+              <button class="btn btn-primary mr-3" (click)="get_excel1(this.valForm.value)">Display</button>
+              <button class="btn btn-primary" (click)="onPrint()">Print</button>
+              <button class="btn btn-primary ml-3" (click)="refresh()">Refresh</button>
+          </div>
+        </div>
+        
+<hr>
+
+         <!-- <div class="card card-default">
+    <div class="card-body"> -->
+      <!-- <div class="row">
+        <div class="col-lg-9 mb-3"></div>
+        <div class="col-lg-3 mb-3"> 
+        </div>
+    </div>  -->
+      <div class="card card-default table-responsive mt-3" style="margin-top: -1rem;" >
+        <div class="card-body">
+          <div   style="overflow: auto;max-height: 500px;">
+            <table class="table table-striped table-bordered" id="customers" style="white-space: nowrap; table-layout: auto; width: 100%;">
+              <thead style="background-color: #216579;top: 0;position: sticky;">
+                <tr>
+                  <th class="th2">Sl No</th>
+                  <th class="th2">AWB No.</th>
+                  <th class="th2">Date</th>
+                  <th class="th2">Customer Name</th>
+                  <th class="th2">Dest Name</th>
+                  <th class="th2">Doc/ND</th>
+                  <th class="th2">A.Wght</th>
+                  <th class="th2">A.Rate</th>
+                  <th class="th2">Consignee</th>
+                  <th class="th2">Address</th>  
+                  <th class="th2">Mobile No</th>
+                   
+                  <th class="th2">Serv.Chrg</th>
+                  <th class="th2">GST %</th>
+                   <th class="th2">GST Value</th>
+  
+  
+  
+  
+  
+  
+                
+                
+                </tr>
+              </thead>
+              <tbody *ngFor="let details of details1533,let i=index" >
+              
+                <tr class="alldatas43" style="overflow: auto;"  [ngStyle]="{'background-color':rowcolor == i ? 'lightblue' : 'white' }"  >
+                  <td>{{i+1}}</td>
+                  <td >{{details.invoiceNumber}}</td>
+                  <td >{{details.invoiceDate | date: 'yyyy-MM-dd'}}</td>
+                  <td >{{details.senderName}}</td>
+                  <td >{{details.deliveryLocationName}}</td>
+                  <td >{{details.serviceType}}</td>
+                  <td >{{details.totalWeight}}</td>
+                  <td >{{details.billCharge}}</td>
+                  
+                  <td >{{details.receiverName}}</td>
+                  <td >{{details.receiverAddress}}</td>
+                  
+                  <td >{{details.receiverMobile}}</td>
+                  <td >{{details.ser_charge}}</td>
+                  <td >{{details.gst_percent}}</td>
+                  <td >{{details.gst_value}}</td>
+                  
+                   
+
+                 
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+       
+      </div>
+
+
+      
+      
+    </div>
+  </div>
+            </div>
+            <!-- </div> -->
+            <!-- </div> -->
+            </form>
+            
+
+            <!-- <div class="modal fade" bsModal #btn_print="bs-modal" role="dialog" aria-labelledby="myBigModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Print Details</h4>
+        <button type="button" class="close" data-dismiss="modal" (click)="PrintAll()">&times;
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="col-lg-12" style="margin-left: 450px;">
+            <button class="btn btn-primary" type="button" (click)="print_hawb1()">Print with complaint</button>&nbsp;
+            <button class="btn btn-primary" type="button" (click)="print_hawb2()">Print without complaint</button>&nbsp; 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>  -->

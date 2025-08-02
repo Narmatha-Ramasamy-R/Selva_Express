@@ -1,0 +1,109 @@
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+<div class="form-row">
+  <div class="col-lg-12">
+    <div class="shadow-lg p-3 mb-5 bg-white rounded">
+<div class="row" id="head">
+  <div class="col-lg-4"></div>
+  <div class="col-lg-4">
+    <p style="font-size: 22px;">BOOKING DATEWISE REPORT</p>
+  </div>
+  <div class="col-lg-4"></div>
+</div>
+<br>
+  <div class="form-row">
+    <div class="col-lg-3">
+      <label class="required">Booking Form</label>
+      <input class="form-control" type="date" formControlName="fromDate" (keydown.enter)="branch_mail_f.focus()">    
+    </div>
+    <div class="col-lg-3">
+      <label class="required">Booking To</label>
+      <input class="form-control" type="date" formControlName="toDate"  #branch_mail_f (keydown.enter)="branch_code_f.focus()">
+     
+    </div>
+    <div class="col-lg-3">
+      <label class="required">In/Outbound</label>   
+      <select class="custom-select" formControlName="billStatus"  #branch_code_f (keydown.enter)="contact_no_f.focus()">
+       <option value="--OUTBOUND--">--OUTBOUND--</option>
+       <option value="--INBOUND--">--INBOUND--</option>
+      </select>
+     
+    </div>
+    <div class="col-lg-3">
+      <label class="required">To Branch</label> 
+      <!-- <select class="custom-select" formControlName="destination" (click)="get_acc()" #contact_no_f (keydown.enter)="state_name_f.focus()">    
+        <option *ngFor="let delivery of delivery" value="{{delivery.pointId}}">{{delivery.locationName}}</option> 
+      </select> -->
+       <select class="custom-select" formControlName="branchId" #contact_no_f (keydown.enter)="state_name_f.focus()">    
+        <option value="-1">ALL</option> 
+        <option *ngFor="let billing of billing" value="{{billing.originId}}">{{billing.originName}}
+      </select>
+    </div>
+    <div class="col-lg-3">
+      <label class="required">Mode</label>    
+      <select class="custom-select" formControlName="client_id"   #state_name_f (keydown.enter)="dd_f.focus()">
+      <option *ngFor="let paymode of paymode" value="{{paymode.paymentMode}}">{{paymode.paymentMode}}
+      </option>
+    </select>
+    </div>
+    <div class="col-lg-3">
+      <label>Delivery Status</label>
+ 
+      <select class="custom-select" formControlName="operationReasonId"  #dd_f >
+        <option value="-1">ALL</option> 
+        <option value="1">Delivered</option> 
+        <option value="2">Undelivered</option> 
+      </select>
+    </div>
+   
+  </div>
+  <br>
+  <div class="form-row" style="text-align: center;">
+    <div class="form-group col-md-12">
+      <button class="btn btn-danger" type="button" (click)="search_booking_wise(valForm.value)">Search</button>&nbsp;&nbsp;
+      <button class="btn btn-danger" type="button" (click)="export()">Export</button>&nbsp;&nbsp;
+    </div>
+</div>
+<div class="table-responsive" id="overflow">
+  <table class="table table-striped table-bordered table-hover">
+    <thead style="background-color: #DE200B;top: 0;position: sticky;">
+      <tr>
+        <th class="th2">SINO</th>
+        <th class="th2">AWB NO</th>
+        <th class="th2">AWB Date</th>
+        <th class="th2">Shipper</th>
+        <th class="th2">Origin</th>
+        <th class="th2">Consignee</th>
+        <th class="th2">Destination</th>
+        <th class="th2">Shipment Status</th>
+        <th class="th2">Mode Of Transport</th>
+        <th class="th2">Delivery Date</th>
+        <th class="th2">Delivery Staff Name</th>
+        <th class="th2">Remarks</th>
+
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let booking_date of booking_date, let i=index" >
+        <td>{{i+1}}</td>
+        <td>{{booking_date.docket_No }}</td>
+        <td>{{booking_date.booking_Date }}</td>
+        <td>{{booking_date.consignor_Name }}</td>
+        <td>{{booking_date.from}}</td>
+        <td>{{booking_date.consignee_Name }}</td>
+        <td>{{booking_date.destination}}</td>
+        <td>{{booking_date.status}}</td>
+        <td>{{booking_date.mode}}</td>
+        <td>{{booking_date.delivery_date}}</td>
+        <td>{{booking_date.delivery_Staff_Name}}</td>
+        <td>{{booking_date.remarks}}</td>
+      
+      </tr>
+
+    </tbody>
+  </table>
+</div>
+
+</div>
+</div>
+</div>
+</form>

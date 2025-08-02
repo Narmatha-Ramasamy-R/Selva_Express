@@ -1,0 +1,128 @@
+<form [formGroup]="valForm" class="form-validate mb-3" role="form" name="registerForm" novalidate="">
+  <div class="card card-default">
+    <div class="card-body">
+      <div>
+        <label class="d-flex justify-content-sm-center" id="man">Customer Service REPORT</label>
+    </div>
+    <div class="form-row">
+      <div class="col-lg-4">   
+          <label style="font-size: 20px;color:black;font-weight: bold;" >FROM DATE</label>
+          <input type="date" class="form-control"  style="border-color: #DE200B;"  formControlName="fromDate">
+      </div>
+      <div class="col-lg-4">   
+        <label style="font-size: 20px;color:black;font-weight: bold;" >TO DATE</label>
+        <input type="date" class="form-control"  style="border-color: #DE200B;"  formControlName="toDate">
+    </div>
+    <div class="col-lg-4">   
+      <label style="font-size: 20px;color:black;font-weight: bold;" >To Branch</label>
+      <!-- <select  class="custom-select" 
+    formControlName="destinationpointId" style="border-color: #DE200B;">
+    <option value="-1">ALL</option>
+      <option *ngFor="let consignee of consignee"  value="{{consignee.point_id}}">{{consignee.origin_name}}</option>   
+    </select>  -->
+    
+    <input  [typeaheadScrollable]=true [typeahead]="consignee" class="custom-select custom-select-sm" type="text"
+            [typeaheadMinLength]="0"  formControlName="destinationpointId" style="border-color: #DE200B;"
+            [typeaheadOptionField]="'origin_name'" [(ngModel)]="origin_name" 
+            (ngModelChange)="changeFn(origin_name);mode_f.focus()">
+            
+            
+  </div>
+   
+    <div class="col-lg-4">
+                     
+      <label style="font-size: 20px;color:black;font-weight: bold;" >Organization</label>
+      <select  class="custom-select" formControlName="organizationId" style="border-color: #DE200B;">
+        <option value="-1">ALL</option>
+        <option *ngFor="let org of organization"  value="{{org.organizationId}}">{{org.organizationName}}</option>   
+      </select>
+    </div>
+    
+  
+  <div class="col-lg-4">   
+    <label style="font-size: 20px;color:black;font-weight: bold;" >PAYMENT MODE</label>
+    <select  class="custom-select" 
+    formControlName="paymentMode" style="border-color: #DE200B;">
+    <option value="-1">ALL</option>
+      <option *ngFor="let payment of payment"  value="{{payment.paymentMode}}">{{payment.paymentMode}}</option>   
+    </select> 
+  </div>
+  <div class="col-lg-4">   
+    <label style="font-size: 20px;color:black;font-weight: bold;" >CONNECTION</label>
+   <select class="custom-select"  formControlName="connection" style="border-color: #DE200B;">
+    <option value="-1">ALL</option>
+    <option>MORNING</option>
+    <option>EVENING</option>
+    <option>SURFACE</option>
+   </select>
+  </div>
+  <div class="col-lg-4">
+                     
+    <label style="font-size: 20px;color:black;font-weight: bold;" >Mode</label>
+    <select  class="custom-select" formControlName="modeId" style="border-color: #DE200B;">
+      <option value="-1">ALL</option>
+      <option *ngFor="let fest of fest"  value="{{fest.serviceTypeid}}">{{fest.serviceTypeName}}</option>   
+    </select>
+  </div>
+  <div class="col-lg-4">
+                     
+    <label style="font-size: 20px;color:black;font-weight: bold;" >Forwarder</label>
+    <select  class="custom-select" formControlName="agentId" style="border-color: #DE200B;">
+      <option value="-1">ALL</option>
+      <option *ngFor="let forwarder of forwarder"  value="{{forwarder.agentId}}">{{forwarder.agentName}}</option>   
+    </select>
+  </div>
+      </div>
+  
+  </div>
+  </div>
+  <!-- BUTTON -->
+  <div class="form-row">  
+    <div class="col-lg-12" style="text-align:center;">  
+      <button class="btn btn-success" type="button" (click)="getreport_table(valForm.value);">SEARCH</button>&nbsp;
+      <button class="btn btn-danger" type="button" (click)="export()">EXPORT</button>&nbsp; 
+      
+    </div>
+    </div>
+  <br>
+  <div class="card card-default">
+    <div class="card card-body">
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered" id="customers">
+        <thead style="background-color: #DE200B;" >
+          <tr>
+            <th class="th2" >SNO</th>
+            <th class="th2">MANIFEST NO</th>
+            <th class="th2">CD NO</th>
+            <th class="th2">CONSIGNOR NAME</th>
+            <th class="th2">TO BRANCH</th>
+            <th class="th2">TOTALPCS</th>
+            <th class="th2">TOTALWEIGHT</th>
+            <th class="th2">MANIFEST DATE</th>
+            <th class="th2">MODE</th>
+            <th class="th2">FORWARDER NAME</th>
+            <!-- <th class="th2">PRINT</th> -->
+            </tr>
+         </thead>
+         <tbody>
+          <tr *ngFor="let table of table;let i=index" (click)="print_val()">
+          <td>{{i+1}}</td>
+          <td>{{table.maniest_Number}}</td>
+          <td>{{table.docket_No}}</td>
+          <td>{{table.sender_Name}}</td>
+          <td>{{table.branch_From}}</td>
+          <td>{{table.total_Pcs}}</td>
+          <td>{{table.total_Weight}}</td>
+          <td>{{table.maniest_Date}}</td>
+          <td>{{table.mode}}</td>
+          <td>{{table.forwarder_Name}}</td>
+          <!-- <td><button class="btn btn-info" type="button" (click)="pdfdown()">PRINT</button>&nbsp; </td> -->
+
+          </tr>
+         </tbody>
+         </table>
+         </div>
+         </div>
+         </div>
+        </form>
+  

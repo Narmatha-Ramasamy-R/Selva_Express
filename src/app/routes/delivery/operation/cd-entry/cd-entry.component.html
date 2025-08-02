@@ -1,0 +1,77 @@
+<form [formGroup]="valForm" class="form-validate mb-3" role="form" name="valForm" novalidate="">
+  <div class="card card-default" >
+    <div class="card-body">
+  <div>
+    <label class="d-flex justify-content-sm-center" id="awb">CD ENTRY</label>
+  </div>
+  <!-- <div class="row">
+   <div class="col-lg-8">
+      <div class="c-radio" style="text-align: center;">
+        <label class="aa">
+          <input type="radio"  name="Clr" [(ngModel)]="searchtype"  [ngModelOptions]="{standalone: true}" style="border-color: #DE200B;" value="auto">
+          <span class="fa fa-circle"></span>AUTO SCAN</label>&nbsp;&nbsp;&nbsp;
+          <label  class="aa"  >
+            <input type="radio" name="Clr"  [(ngModel)]="searchtype"  [ngModelOptions]="{standalone: true}" style="border-color: #DE200B;" value="manual" checked>
+            <span class="fa fa-circle"></span>MANUAL ENTRY</label>&nbsp;&nbsp;&nbsp;                   
+      </div>
+    </div>
+  </div> -->
+  <div class="form-row">
+    <div class="col-lg-3 mb-3">
+      <label class="cd" >Origin Client</label>
+      <select  class="custom-select" formControlName="clientId" style="border-color: #DE200B;" >
+        <option *ngFor="let client of origin " value="{{client.clientId}}">{{client.clientName}}</option>      
+      </select> 
+  </div>
+    <div class="col-lg-3 mb-3">
+        <label class="cd" >CD NO</label>
+    
+        <input type="text" class="form-control" formControlName="invoiceNo" style="border-color: #DE200B;">
+    </div>
+    <div class="col-lg-3 mb-3">
+        <label class="cd" >DESTINATION</label>
+   
+      <select  class="custom-select" formControlName="destinationPointId" style="border-color: #DE200B;">
+        <option *ngFor="let desi of nation " value="{{desi.destinationId}}">{{desi.destinationName}}</option>      
+      </select> 
+    </div>
+    <div class="col-lg-3 mb-3">
+      <label class="cd" >TOTAL PCS</label>
+  
+    <input type="text" class="form-control" formControlName="totalPcs" style="border-color: #DE200B;">
+  </div>
+  <div class="col-lg-3 mb-3">
+    <label  class="cd" >TOTAL WGT(KG)</label>
+
+  <input type="text" class="form-control" formControlName="totalWgt"  style="border-color: #DE200B;">
+</div>
+<div class="col-lg-3 mb-3">
+        <label  class="cd" >SHIPPER NAME</label>
+        <input type="text" class="form-control" formControlName="clientName" style="border-color: #DE200B;">
+    </div>
+    <div class="col-lg-3 mb-3">
+        <label  class="cd" >SHIPPER CITY</label>
+      <input type="text" class="form-control" formControlName="locationName" style="border-color: #DE200B;">
+    </div>
+    <div class="col-lg-3 mb-3">
+      <label  class="cd" >CONSIGNEE NAME</label>
+    <input type="text" class="form-control" formControlName="receiverName" style="border-color: #DE200B;">
+  </div>
+  <div class="col-lg-3 mb-3">
+    <label  class="cd">CONSIGNEE CITY</label>
+  <input type="text" class="form-control"  formControlName="receiverCity" style="border-color: #DE200B;">
+</div>
+  </div><br>
+ 
+  <div class="col-lg-12 mb-3" style="text-align: center;">  
+      <button class="btn btn-success" type="button" (click)="insertCdEntry(valForm.value)">Save</button>&nbsp;
+      <button class="btn btn-danger" type="button" (click)="reset()">CLEAR</button>&nbsp;
+      <button class="btn btn-danger" type="button" (click)="get_pdf()">PRINT</button>&nbsp;
+
+      </div>
+      </div>
+      </div>
+     
+      </form>
+
+  

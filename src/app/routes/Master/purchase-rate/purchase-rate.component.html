@@ -1,0 +1,219 @@
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+  <div class="form-row">
+    <div class="col-lg-12">
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+  <div class="row" id="head">
+    <div class="col-lg-5"></div>
+    <div class="col-lg-2">
+      <p style="font-size: 22px;">PURCHASE RATE</p>
+    </div>
+    <div class="col-lg-5"></div>
+  </div>
+  <br>
+  <div class="form-row">
+    <div class="col-lg-3">
+      <label class="required">Agent Name</label>
+      <select class="custom-select"  formControlName="agentId" >
+        <option *ngFor="let agent of agent" value="{{agent.agentId}}">{{agent.agentName}}</option>
+        </select>
+     </div>
+
+     <div class="col-lg-3">
+      <label class="required">Service Type</label>
+      <select class="custom-select"  formControlName="transiteTypeId"  >
+        <option *ngFor="let service_type of service_type" value="{{service_type.transiteTypeId}}">{{service_type.transiteTypeName}}</option>     
+        </select>
+     </div>
+     <div class="col-lg-3">
+      <label class="required"> PCS</label>
+      <input class="form-control"  formControlName="pcs" >
+</div>
+<div class="col-lg-3">
+  <label class> GST No</label>
+  <input class="form-control" formControlName="gstNo"  >
+</div>
+</div>
+
+ <div class="form-row">
+  <div class="col-lg-3">
+    <label class>Other Charges</label>
+    <input class="form-control" formControlName="otherCharges"  >
+</div>
+
+    <div class="col-lg-3">
+    <label class="required">MAWB NO</label>
+    <input class="form-control" formControlName="consignmentId"  >
+</div>
+
+   <div class="col-lg-3">
+    <label class="required">Airlines Name</label>
+    <select class="custom-select" formControlName="shipmentCompanyId"  (change)="get_flight_no(valForm.value.shipmentCompanyId)">
+      <option *ngFor="let airline of airline" value="{{airline.shipmentCompanyId}}">{{airline.shipmentCompanyName}}</option>     
+    </select>
+</div>
+<div class="col-lg-3">
+<label class="required"> Wgt</label>
+<input class="form-control" formControlName="weight"  >
+</div> 
+</div>  
+
+<div class="form-row">
+  <div class="col-lg-3">
+    <label class>Invoice No</label>
+    <input class="form-control" formControlName="invoiceNo"  >
+</div>
+
+    <div class="col-lg-3">
+    <label class>Total Amount</label>
+    <input class="form-control" formControlName="totalAmount"  >
+   </div>
+   <div class="col-lg-3">
+    <label class="required">Dispatch Date</label>
+    <input type= 'date' class="form-control" formControlName="dispatchDate"  >
+
+</div>
+<div class="col-lg-3">
+<label class="required"> Origin Port</label>
+<select class="custom-select"  formControlName='originPortCode' (change)="get_flight_no(valForm.value.originPortCode)" >
+  <option *ngFor="let Origin_port of Origin_port" value="{{Origin_port.originPortCode}}">{{Origin_port.originPortCode}}</option>     
+</select>
+</div> 
+</div>  
+
+<div class="form-row">
+  <div class="col-lg-3">
+    <label class="required">Rate</label>
+    <input  class="form-control" formControlName="rate"  >
+</div>
+
+    <div class="col-lg-3">
+    <label class>Basic Amount</label>
+    <input class="form-control" formControlName="basicAmount"  >
+   </div>
+   <div class="col-lg-3">
+    <label class="required">Discount Amount</label>
+    <input  class="form-control" formControlName="discountAmount"  >
+
+</div>
+<div class="col-lg-3">
+<label class="required"> Origin</label>
+<select class="custom-select"  formControlName="originId">
+  <option *ngFor="let origin of origin" value="{{origin.originId}}">{{origin.originName}}</option>
+</select>
+</div> 
+</div> 
+
+<div class="form-row">
+  <div class="col-lg-3">
+    <label class="required">Destination Port</label>
+    <select class="custom-select"   formControlName="destinationPortCode" (change)="get_flight_no(valForm.value.destinationPortCode)">
+      <option *ngFor="let port of port" value="{{port.destinationPortCode}}">{{port.destinationPortCode}}</option>     
+    </select>
+</div>
+ <div class="col-lg-3">
+    <label class>Bill No</label>
+    <input class="form-control" formControlName="billNo" >
+   </div>
+   <div class="col-lg-3">
+    <label >GST Amount</label>
+    <input  class="form-control"  formControlName="gstAmount">
+</div>
+<div class="col-lg-3">
+<label class="required"> Destination</label>
+<select class="custom-select"   formControlName="destinationId" >
+  <option *ngFor="let destination of destination" value="{{destination.destinationId}}">{{destination.destinationName}}</option>     
+
+  </select>
+</div> 
+</div>
+
+<div class="form-row">
+  <div class="col-lg-3">
+    <label class="required">Flight No</label>
+    <select class="custom-select"  formControlName="flightId">
+      <option *ngFor="let flight of flight" value="{{flight.flightId}}">{{flight.flightNo}}</option> 
+      </select>
+</div>
+ <div class="col-lg-3">
+    <label class>Bill Date</label>
+    <input  type='date' class="form-control"  formControlName="billDate">
+   </div>
+   <div class="col-lg-3">
+    <label >Net Value</label>
+    <input  class="form-control"  formControlName="netValue">
+</div>
+</div><br><br>
+
+<div class="form-row">
+  <!-- <div class="col-sm-1">
+ </div> -->
+
+  <div class="col-sm-6">
+<button class="btn btn-danger" type="button" [disabled]="btn !=='2'" [ngClass]="{'btnn-hide' : btn !=='2' }" (click)="insert_puchase(valForm.value)">Save</button>&nbsp;
+<button class="btn btn-danger" type="button"[disabled]="btn !=='1'" [ngClass]="{'btnn-hide' : btn !=='1' }" (click)="update_purchase(valForm.value)">Update</button>&nbsp;
+<button class="btn btn-danger" type="button"[disabled]="btn !=='1'" [ngClass]="{'btnn-hide' : btn !=='1' }" (click)="purchase_delete()" >Delete</button>&nbsp;
+<button class="btn btn-danger" type="button"   (click)="reset()">Clear</button>&nbsp;
+<button class="btn btn-danger" type="button"  [disabled]="btn !=='2'" [ngClass]="{'btnn-hide' : btn !=='2' }" (click)="export()">Export</button>&nbsp;
+<button class="btn btn-danger" type="button" [disabled]="btn !=='2'" [ngClass]="{'btnn-hide' : btn !=='2' }" >Bulk Upload</button>&nbsp;
+</div>
+
+  <div class="col-sm-2">
+    <label >Search MAWB No</label>
+    </div>
+    <div class="col-sm-2">
+    <input  class="form-control"  placeholder="SEARCH" [(ngModel)]="searchData" [ngModelOptions]="{standalone: true}">   
+    </div>
+    <div class="col-sm-2">
+    <button class="btn btn-danger" type="button" (click)="search_pur()" >Search</button>&nbsp;
+  </div>
+
+
+
+
+<!-- <div class="col-sm-4">
+  <div class="form-row">
+    <div class="col-sm-4">
+      <label >Search MAWB No</label>
+</div>
+<div class="col-sm-6">
+  <input  class="form-control"  >
+</div>
+</div>
+  </div>
+
+  <div class="col-sm-2">
+  <input  class="form-control"  placeholder="SEARCH">
+  </div>
+
+<div class="col-sm-1">
+  </div> -->
+</div><br><br>
+
+<div class="table-responsive" id="overflow">
+  <table class="table table-striped table-bordered table-hover">
+<thead style="background-color: #DE200B;top: 0;position: sticky;">
+  <tr>
+    <th class="th2">SINO</th>
+    <th class="th2">Agent Name</th>
+    <th class="th2">MAWB No</th>
+    <th class="th2">Dispatch Date</th>
+    <th class="th2">Origin</th>
+    <th class="th2">Destination</th>
+    <th class="th2">Service Type</th>
+    </tr>
+</thead>
+<tbody>
+  <tr *ngFor="let consignment of consignment, let i=index" (click)="edit(consignment)">
+    <td >{{i+1}}</td>
+    <td >{{consignment.agentName}}</td>
+    <td >{{consignment.consignmentNo}}</td>
+    <td >{{consignment.dispatchDate}}</td>
+    <td >{{consignment.originName}}</td>
+    <td >{{consignment.destinationName}}</td>
+    <td >{{consignment.transiteTypeName}}</td>
+
+  </tr>
+</tbody>
+</table>
+</div>
+</div></div></div></form>

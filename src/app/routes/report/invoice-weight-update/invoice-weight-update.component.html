@@ -1,0 +1,341 @@
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+  <div class="form-row">
+    <div class="col-lg-12">
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+        <div class="row" id="head">
+          <div class="col-lg-4"></div>
+          <div class="col-lg-4">
+            <p style="font-size: 22px;">VENDOR WEIGHT UPDATE</p>
+          </div>
+          <div class="col-lg-4"></div>
+        </div>
+        <br>
+        <div class="form-row">
+          <div class="col-lg-12">
+            <div class="form-row">
+              <div class="col-sm-3">
+                <label>From Date</label>
+                <input type="date" class="form-control" formControlName="from_date" #fromdate
+                  (keydown.enter)="to_date.focus()">
+              </div>
+              <div class="col-sm-3">
+                <label>To date</label>
+                <input type="date" class="form-control" formControlName="to_date" #to_date
+                  (keydown.enter)="origin_b.focus()">
+              </div>
+              <div class="col-sm-3">
+                <label>AWB Type</label>
+                <select class="custom-select" formControlName="awb_type" #origin_b>
+                  <option value="">-select-</option>
+                  <option value="-1">ALL</option>
+                  <option *ngFor="let get_alpha of get_alpha">{{ get_alpha.awb_type }}</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <label class="required">Billing Client</label>
+
+                <input [disabled]="true" #Billing_Client [typeaheadScrollable]=true [typeahead]="billingclient"
+                  class="custom-select custom-select-sm" type="text" [typeaheadMinLength]="0" formControlName="clientId"
+                  [typeaheadOptionField]="'originName'" (ngModelChange)="SetClientId($event)"
+                  [(ngModel)]="originName" />
+
+
+              </div>
+              <div class="col-sm-3">
+                <label>Doc Type</label>
+                <select class="custom-select" formControlName="doc_type" #origin_b>
+                  <option value="-1">ALL</option>
+                  <option *ngFor="let doc of doc" value="{{doc.documentTypeIdString}}">{{doc.documentTypeIdString}}
+                </select>
+              </div>
+            </div>
+            <div class="form-row mt-3">
+              <div>
+                <h4>Weight Update </h4>
+
+              </div>
+            </div>
+            <div class="form-row mt-3">
+
+              <label>Weight Option:</label>
+              <div class="ml-3">
+                <input type="radio" formControlName="weightOption" value="single" id="single" checked>
+                <label for="single">Single</label>
+              </div>
+              <div class="ml-3">
+                <input type="radio" formControlName="weightOption" value="multiple" id="multiple">
+                <label for="multiple">Multiple</label>
+              </div>
+            </div>
+            <div class="form-row mt-3" *ngIf="valForm.get('weightOption').value === 'multiple'">
+              <div class="col-sm-3">
+                <label>Actual from Wt</label>
+                <input type="number" [(ngModel)]="filters.frominvwt" (change)="applyFilter1()" class="form-control"
+                  formControlName="from_wt">
+              </div>
+              <div class="col-sm-3">
+                <label>Actual to Wt</label>
+                <input type="number" [(ngModel)]="filters.toinvwt" (change)="applyFilter1()" class="form-control"
+                  formControlName="from_wt">
+              </div>
+              <div class="col-sm-3">
+                <label>To be Changed To</label>
+                <input type="number" class="form-control" formControlName="to_wt">
+              </div>
+              <div class="col-sm-4 d-flex align-items-end mt-3">
+                <button class="btn btn-primary btn-sm"
+                  (click)="sp_ds_vendor_invoice_chargeable_weight_update_bulk()">Bulk Update</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <br>
+        <!-- button -->
+
+
+
+
+        <div *ngIf="valForm.get('weightOption').value !== 'multiple'" class="form-row" style="text-align: center;">
+          <div class="form-group col-md-12">
+            <button class="btn btn-primary" type="button" (click)="get_excel()">Search</button>&nbsp;&nbsp;
+            <button class="btn btn-primary" type="button"
+              (click)="sp_vendor_get_non_uploaded_invoice();classicModal.show()">Search
+              Missing</button>&nbsp;&nbsp;
+
+            <button class="btn btn-primary" type="button" (click)="export()">Export</button>&nbsp;&nbsp;
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div class="card card-default">
+          <div class="card-body">
+            <!-- Filter Options -->
+            <div class="row mb-3">
+              <div class="col-lg-12">
+                <label>Filter By:</label>
+                <div>
+                  <label>
+                    <input type="radio" name="filter" (change)="applyFilter1('chargedWeight')" /> Charged Weight <= 0
+                      <span style="color:red">|</span>
+                  </label>
+                  <label>
+                    <input class="mx-2" type="radio" name="filter" (change)="applyFilter1('vendorWt')" /> Vendor Weight
+                    <= 0 <span style="color:red">|</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="filter" (change)="applyFilter1('WtDiff')" /> Weight Difference < 0 <span
+                      style="color:red">|</span>
+                  </label>
+                  <label>
+                    <input class="mx-2" type="radio" name="filter" (change)="applyFilter1('freightAmount')" /> Freight
+                    Amount <= 0 <span style="color:red">|</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="filter" (change)="applyFilter1('vendorAmt')" /> Vendor Amount <= 0 <span
+                      style="color:red">|</span>
+                  </label>
+                  <label>
+                    <input class="mx-2" type="radio" name="filter" (change)="applyFilter1('AmtDiff')" /> Amount
+                    Difference <= 0 <span style="color:red">|</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="filter" (change)="applyFilter1('all')" /> All
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive" style="max-height: 100vh; overflow: auto;">
+              <!-- Spinner -->
+              <div *ngIf="loading" class="text-center mt-3">
+                <div class="spinner-border text-danger" role="status">
+                  <span class="sr-only">Loading...</span>
+                </div>
+              </div>
+            
+              <!-- Table -->
+              <table *ngIf="!loading" class="table table-bordered table-hover">
+                <thead style="background-color: #216579; color: white; position: sticky; top: 0; z-index: 10;">
+                  <tr>
+                    <th style="width: 5%;">
+                      <input type="checkbox" (change)="toggleAllSelection($event)">
+                    </th>
+                    <th class="th2" ><i class="fas fa-hashtag"></i> Sl No</th>
+                    <th class="th2"><i class="fas fa-calendar-alt"></i> AWB Date</th>
+                    <th class="th2"><i class="fas fa-file-invoice"></i> AWB No</th>
+                    <th class="th2"><i class="fas fa-user"></i> Client Name</th>
+                    <th class="th2"><i class="fas fa-box"></i> AWB Type</th>
+                    <th class="th2"><i class="fas fa-cube"></i> Product</th>
+                    <th class="th2"><i class="fas fa-truck"></i> Mode</th>
+                    <th class="th2"><i class="fas fa-map-marker-alt"></i> Destination</th>
+                    <th class="th2" style="width:80px;"><i class="fas fa-weight"></i> Invoice Wt</th>
+                    <th class="th2"><i class="fas fa-balance-scale"></i> Vendor Wgt</th>
+                    <th class="th2"><i class="fas fa-exchange-alt"></i> Wt Diff</th>
+                    <th class="th2"><i class="fas fa-rupee-sign"></i> Invoice Amt</th>
+                    <th class="th2"><i class="fas fa-hand-holding-usd"></i> Vendor Amt</th>
+                    <th class="th2"><i class="fas fa-exclamation-triangle"></i> Amt Diff</th>
+                    <th class="th2"><i class="fas fa-user-check"></i> Updated Count</th>
+                  </tr>
+                </thead>
+                <tbody *ngFor="let excel_type of filteredExcelTypes; let i = index">
+                  <tr [ngStyle]="{ 'background-color': rowcolor === i ? 'lightblue' : 'white' }">
+                    <td>
+                      <input type="checkbox" [(ngModel)]="excel_type.isSelected" [ngModelOptions]="{standalone: true}" (change)="updateSelection(excel_type)">
+                    </td>
+                    <td style="width: 5%;">{{ i + 1 }}</td>
+                    <td>{{ excel_type.awb_date }}</td>
+                    <td>{{ excel_type.awb_no }}</td>
+                    <td>{{ excel_type.client_name }}</td>
+                    <td>{{ excel_type.awb_type }}</td>
+                    <td>{{ excel_type.prd }}</td>
+                    <td>{{ excel_type.mod }}</td>
+                    <td>{{ excel_type.destination }}</td>
+                    <td *ngIf="valForm.get('weightOption').value !== 'multiple'">
+                      <input (change)="sp_ds_vendor_invoice_chargeable_weight_update(excel_type.awb_no, changedWeight.value)"
+                        type="text" class="form-control" [value]="excel_type.chargedWeight" #changedWeight style="width:80px;" />
+                    </td>
+                    <td *ngIf="valForm.get('weightOption').value === 'multiple'">{{ excel_type.chargedWeight }}</td>
+                    <td>{{ excel_type.vendor_wt }}</td>
+                    <td [ngClass]="{ 'red-text': excel_type.WtDiff < 0 }">
+                      {{ excel_type.WtDiff < 0 ? '(' + excel_type.WtDiff + ')' : excel_type.WtDiff }}
+                    </td>
+                    <td>{{ Round(excel_type.freightAmount) }}</td>
+                    <td>{{ excel_type.vendor_amt }}</td>
+                    <td [ngClass]="{ 'red-text': excel_type.AmtDiff < 0 }">
+                      {{ excel_type.AmtDiff < 0 ? '(' + excel_type.AmtDiff + ')' : excel_type.AmtDiff }}
+                    </td>
+                    <td>{{ excel_type.updatedBy }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+
+          </div>
+          <!-- <div class="card-body" >
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice Amt:- </th>
+                  <th>{{TotalInvAmt}}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Vendor Amt:-</td>
+                  <td>{{TotalVendorAmt}}</td>
+                </tr>
+                <tr>
+                  <td>Profit Amt:-</td>
+                  <td>{{TotalInvAmt-TotalVendorAmt}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div> -->
+          <div class="row">
+            <div class="col-lg-3" style="display: flex;justify-content: center;">
+              <table>
+                <tr>
+                  <th class="text-danger" style="font-weight: bolder;font-size: large;">Total Service Charges:- </th>
+                  <th style="font-weight: bolder;font-size: large;">{{TotalInvAmt}}</th>
+                </tr>
+              </table>
+            </div>
+            <div class="col-lg-3" style="display: flex;justify-content: center;">
+              <table>
+                <tr>
+                  <td class="text-danger" style="font-weight: bolder;font-size: large;">Vendor Amount:-</td>
+                  <td style="font-weight: bolder;font-size: large;">{{TotalVendorAmt}}</td>
+                </tr>
+              </table>
+            </div>
+            <div class="col-lg-3" style="display: flex;justify-content: center;">
+              <table>
+                <tr>
+                  <td style="font-weight: bolder;font-size: large;" class="text-danger">Profit Amount:-</td>
+                  <td style="font-weight: bolder;font-size: large;">{{TotalInvAmt-TotalVendorAmt}}</td>
+                </tr>
+              </table>
+            </div>
+            <div *ngIf="TotalInvAmt > 0" class="col-lg-3" style="display: flex;justify-content: center;">
+              <table>
+                <tr>
+                  <td style="font-weight: bolder;font-size: large;" class="text-danger">Profit %:-</td>
+                  <td style="font-weight: bolder;font-size: large;">
+                    {{Round(((TotalInvAmt-TotalVendorAmt)/TotalInvAmt)*100)}}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+</form>
+
+
+<div class="modal fade" bsModal #classicModal="bs-modal" tabindex="-1" role="dialog" aria-labelledby="myBigModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Add Volumetric Weight Details</h4>
+        <button type="button" class="close" aria-label="Close">
+          <span aria-hidden="true" (click)="classicModal.hide();reset_volume_form()">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Si No</th>
+              <th>Invoice No</th>
+              <th>Reference No</th>
+              <th>Client Name</th>
+              <th>Invoice Date</th>
+              <th>AWB Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of AllmissingData; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ item.invoice_no }}</td>
+              <td>{{ item.reference_no || 'N/A' }}</td>
+              <td>{{ item.client_name }}</td>
+              <td>{{ item["DATE(inv.`invoice_date`)"] }}</td>
+              <td>{{ item.awb_type }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>

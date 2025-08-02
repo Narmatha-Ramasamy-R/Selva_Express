@@ -1,0 +1,141 @@
+      
+ <form [formGroup]="valForm" class="form-validate mb-3" role="form" name="registerForm" novalidate="">  
+  <h4>AWB BOOKING INSCAN</h4>
+<div class="row">
+<div class="col-sm-9">
+<div class="card card-default">
+<div class="card-body">            
+   <div class="row">
+     <div class="col-sm-4">
+       <label class="ss">INSCAN_DATE</label>
+    <input type="date"  class="form-control" style="border-color: #DE200B;" 
+     name="dare" formControlName="date" value="" (keydown.enter)="awb.focus()" (change)="get_table()" autofocus/>
+    </div>
+    <div class="col-lg-8" style="text-align: center;">
+       <div class="c-radio" style="text-align: center;margin-bottom: 30px;">
+         <label class="aa">
+           <input type="radio"  name="Clr" [(ngModel)]="searchtype"  [ngModelOptions]="{standalone: true}" style="border-color: #DE200B;" value="auto">
+           <span class="fa fa-circle"></span>AUTO SCAN</label>&nbsp;&nbsp;&nbsp;
+           <label  class="aa"  >
+             <input type="radio" name="Clr"  [(ngModel)]="searchtype"  [ngModelOptions]="{standalone: true}" style="border-color: #DE200B;" value="manual" checked>
+             <span class="fa fa-circle"></span>MANUAL ENTRY</label>&nbsp;&nbsp;&nbsp;                   
+       </div>
+     </div>
+   </div><br>
+   <div class="row">
+     <div class="col-sm-6" *ngIf="searchtype == 'auto'">
+       <label>AWB No</label>
+   <input type="type" class="form-control" id="awbno" style="border-color: #DE200B;" 
+   (keydown.enter)="carton_summary(valForm.value);getcarton(table.cartonNumber)"
+    formControlName="awbNo" #awb (keydown.enter)="car_no.focus()" disabled>
+     </div>
+     <div class="col-sm-6"  *ngIf="searchtype == 'manual'">
+       <label style="color:black;font-size: 30px;
+       font-family: 'Times New Roman', Times, serif;">AWB No</label>
+   <input type="type" class="form-control" id="awbno" style="border-color: #DE200B;" 
+   (keydown.enter)="carton_summary(valForm.value);getcarton(table.cartonNumber)"
+    formControlName="awbNo" #awb (keydown.enter)="car_no.focus()" autofocus>
+     </div>
+       <div class="col-sm-3">
+         <label class="cartonsz">CARTON NO</label>
+      <select class="custom-select custom-select-sm"  
+       formControlName="cartonNumber" style="border-color: #DE200B;"
+        #car_no (keydown.enter)="car_wgt.focus()">
+       <option *ngFor="let carton of carton" 
+       value="{{carton.cartonNumber}}">{{carton.cartonNumber}}</option>       
+     </select>
+       </div>
+         <div class="col-sm-3">
+           <label class="cartonsz">CARTON Wgt</label>
+       <input type="type" class="form-control" style="border-color: #DE200B;" 
+       formControlName="weight" #car_wgt (keydown.enter)="Insert(valForm.value)">
+         </div>
+         </div><br>
+         <div class="form-row">
+           <div class="col-lg-12" style="text-align: center;">  
+             <button class="btn btn-danger" type="button" (click)="showbutton(valForm.value)">SHOW</button>&nbsp;
+             <button class="btn btn-success" type="button" (click)="Insert(valForm.value)" [ngClass]="{'bnt-hide': btn !=='2'}" 
+             [disabled]="btn !=='2'">SAVE<i class="fa fa-spinner fa-spin" *ngIf="savespin"></i>
+           </button>&nbsp;
+             <button class="btn btn-danger" type="button" (click)="update_booking(valForm.value)"  [ngClass]="{'bnt-hide': btn !=='1'}"
+              [disabled]="btn !=='1'">UPDATE<i class="fa fa-spinner fa-spin" *ngIf="updatespin"></i></button>&nbsp;
+             <button class="btn btn-danger" type="button" (click)="deleteinscan()" [ngClass]="{'bnt-hide': btn !=='1'}"
+             [disabled]="btn !=='1'">DELETE</button>&nbsp;
+             <button class="btn btn-info" type="button" (click)="reset()">RESET</button>
+           </div>
+           </div>
+   </div>
+   </div>
+   </div>
+   <!-- <div class="col-sm-3">
+     </div> -->
+   <div class="col-sm-3">
+     <div class="card card-default">
+       <div class="card-body">
+         <h4 style="color: red;font-weight: bold;font-size: 16px;">Summary</h4>
+         <div class="row">
+           
+           <div class="col-sm-6">
+             <label style="color: black;font-weight: bold;font-size: 15px;">TOTAL&nbsp;CARTON:</label>
+           </div>
+           <div class="col-sm-3">
+             <label style="color: red;font-weight: bold;font-size: 15px;">{{valu}}</label>
+           </div>
+         </div>
+         <div class="row">
+          
+           <div class="col-sm-6">
+             <label style="color: black;font-weight: bold;font-size: 15px;">Received&nbsp;CARTON:</label>
+           </div>
+           <div class="col-sm-3">
+             <label style="color: red;font-weight: bold;font-size: 15px;">{{received}}</label>
+           </div>
+         </div>
+         <div class="row">
+           
+           <div class="col-sm-6">
+             <label style="color: black;font-weight: bold;font-size: 15px;">Un&nbsp;Received&nbsp;CARTON:</label>
+           </div>
+           <div class="col-sm-3">
+             <label style="color: red;font-weight: bold;font-size: 15px;">{{un}}</label>
+           </div>
+         </div>
+
+         
+       </div>
+     </div>
+   </div>
+   </div>
+
+   <!-- table -->
+   <div class="card card-default">
+     <div class="card card-body">
+     <div class="table-responsive">
+       <table class="table table-striped table-bordered table-hover">
+         <thead  style="background-color: #DE200B;" id="customers">
+           <tr>
+             <th class="th2" >S NO</th>
+             <th class="th2">AWB NO</th>
+             <th class="th2">Carton No</th>
+             <th class="th2">Carton Wgt</th>
+             <th class="th2">Inscan date</th>
+            
+             </tr>
+          </thead>
+          <tbody *ngFor="let table of table; let i=index">
+           <tr (click)="edit(table)">
+             <td style="width: 5%;" (click)="edit(table)">{{i+1}}</td>
+             <td style="width: 5%;" (click)="edit(table)">{{table.invoiceNumber}}</td>
+             <td style="width: 5%;" (click)="edit(table)">{{table.cartonNumber}}</td>
+             <td style="width: 5%;" (click)="edit(table)">{{table.weight}}</td>
+             <td style="width: 5%;" (click)="edit(table)">{{table.date}}</td>
+           </tr>
+         </tbody>
+          </table>
+          </div>
+          </div>
+          </div>
+         </form> 
+   
+   
+ 

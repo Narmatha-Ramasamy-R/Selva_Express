@@ -1,0 +1,128 @@
+#customers th {
+  
+    padding-top: 1%;
+    padding-bottom: 1%;
+    color: white;
+    font-size: small;
+  }
+  .table-responsive {
+    overflow-y: auto;
+    overflow: scroll;
+   
+  }
+  
+  .table-responsive thead th {
+    color: white;
+    position: sticky;
+    top: 0;
+  
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px rgb(214, 216, 219); 
+    // border-radius: 3px;
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: lightgray; 
+    border-radius: 2.6px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background:grey; 
+  }
+    #head{
+        background: #216579;
+       // background: linear-gradient(90deg, #DE200B 0%,#DE200B 0%,#DE200B 12%, rgb(244, 155, 130) 100%);
+        color: white;
+        margin-top: -1rem;
+        height: 30px;
+      }
+  #overflow {
+  
+    height: 300px;
+    overflow: scroll;
+    border: 1px solid #ccc;
+  }
+  .th2{
+    color: white;
+  }
+  p{
+    font-size: 22px;
+    
+    color: #fff;
+    
+     
+      font-weight: bold;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+   
+  }
+  label{
+    margin-top: -1rem;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bolder;
+    font-size: 12px;
+    color: #1E2952;
+  }
+  
+  * {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+  
+  
+  
+  .btn-hover {
+    width: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+   
+    margin: 4px;
+    height: 30px;
+    text-align:center;
+    border: none;
+    background-size: 300% 100%;
+  
+    border-radius: 50px;
+    
+    -o-transition: all .4s ease-in-out;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+  }
+  
+  .btn-hover:hover {
+    background-position: 100% 0;
+    
+    -o-transition: all .4s ease-in-out;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+  }
+  
+  .btn-hover:focus {
+    outline: none;
+  }
+  
+  
+  // .btn-hover.color-3 {
+  //   background-image: linear-gradient(to right, #162a62, #764ba2, #162a62, #162a62);
+  //   box-shadow: 0 4px 15px 0 rgba(116, 79, 168, 0.75);
+  // }
+  .btn-hover.color-3 {
+    background-image: linear-gradient(to right, #DE200B, #DE200B, #DE200B);
+    box-shadow: 0 4px 15px 0 rgba(116, 79, 168, 0.75);
+  }
+  .required:after {
+    content:" *";
+    color: red;
+    font-size: 8px;
+    }

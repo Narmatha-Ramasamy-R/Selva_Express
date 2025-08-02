@@ -1,0 +1,351 @@
+<div class="col-lg-14 mb-3" class="size">
+  <div class="card card-default" style="margin-top: -1rem;">
+    <div class="card-body">
+      <div class="d-flex justify-content-sm-center" id="drs">
+        <h4>OPERATION STATUS UPDATE</h4></div>
+      <!-- <div class="form-row" style="background-color:#0099cc;height: 50px;">
+        <div class="col-lg-1" style="margin-top: 6px;"><label
+            style="font-weight: bolder;color: white;font-size: 12px;">Origin Country</label></div>
+        <div class="col-lg-2" style="margin-top: 6px;"> <select class="custom-select" [(ngModel)]="countryId"
+            (change)="getOriginFilter(countryId)" style="height:90%;font-size: 12px;">
+            <option value="">SELECT-COUNTRY</option>
+            <option *ngFor="let countryList of countryList" value="{{countryList.countryCode}}">
+              {{countryList.countryName}}</option>
+          </select></div>
+        <div class="col-lg-1" style="margin-top: 6px;"><label
+            style="font-weight: bolder;color: white;font-size: 12px;">Filter by Origin</label></div>
+        <div class="col-lg-2" style="margin-top: 6px;">
+          <select class="custom-select" [(ngModel)]="filterByOrigin" (change)="getMawbBasedStatus(filterByOrigin)" style="height:90%;font-size: 12px;">
+            <option value="">SELECT-ORIGIN</option>
+            <option *ngFor="let originByCountryList of originByCountryList" value="{{originByCountryList.originId}}">
+              {{originByCountryList.originName}}
+            </option>
+          </select>
+        </div>
+        <div class="col-lg-2" style="margin-top: 6px;"><label
+            style="font-weight: bolder;font-size: larger;color: white;float: right;">search by invoice</label></div>
+        <div class="col-lg-2" style="margin-top: 6px;"> <input type="text" placeholder="Search here"
+            class="form-control" [(ngModel)]="clr" (keyup)="updatefilter($event)"></div>
+        <div class="col-lg-2" style="margin-top: 6px;"><button class="btn btn-info"
+            (click)="reset_ser($event)">Clear</button></div>
+      </div> -->
+      <div class="row">
+        <!-- <div class="col-sm-3 mb-3" id="cards" style="padding: 1%;">
+          <div class="card card-default">
+            <div class="card-body">
+             <div class="form-row">
+              <div class="col-sm-4" ><label style="margin-top: -0.5rem;">SEARCH</label></div>
+              <div class="col-sm-7">
+              <input type="text" style="height: 22px;margin-top: -0.2rem;" placeholder="Search consignment" class="form-control" (keyup)="filter($event)" >
+            </div>
+            <div class="col-sm-1"></div>
+             </div>
+            
+              <div class="table-responsive"
+                style="min-height: 572px;max-height: 500px;overflow: scroll; overflow-y: scroll;">
+                <table class="table table-striped table-bordered" id="customers">
+                  <thead>
+                    <tr>
+                      <th style="width:2%;"> S.NO</th>
+                      <th style="width:10% ;"> MAWB No</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let mawbByOriginList of rows;let i=index"
+                      (click)="getHawbBasedStatus(mawbByOriginList)" (click)="changeTableRowColor(i)"
+                      [ngStyle]="{'background-color':rowClicked === i ? 'lightgray' : 'white' }">
+                      <td>{{i+1}}</td>
+                      <td>{{mawbByOriginList.consignmentNumber}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div> -->
+        <div class="col-sm-1 mb-3" style="padding: 1%;"></div>
+        <div class="col-sm-4 mb-3" style="padding: 1%;">
+          <div class="card card-default" style="margin-left: -1rem;">
+            <div class="card-body">
+              <div class="form-row mb-2">
+                <div class="col-sm-4" style="text-align: center;"><label class="drlabel"><b>Scan AWB No</b></label></div>
+                <div class="col-sm-7">
+              <input type="text" class="form-control" (change)="insert_invoice(InvNo.value)" [(ngModel)]="date" #InvNo>
+              </div>
+              <div class="col-sm-1"></div>
+               </div>
+              <div class="table-responsive"
+                style="min-height: 572px;max-height: 500px;overflow: scroll; overflow-y: scroll;">
+             
+                <table class="table table-striped table-bordered" id="customers">
+                  <thead style="background-color: #216579;" id="customers">
+                    <tr>
+                      <th>
+                        <input
+                          type="checkbox"
+                          [(ngModel)]="selectAll"
+                          (change)="toggleSelectAll()"
+                        />
+                      </th>
+                      <th>HAWB No</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      *ngFor="let row of hawbByCmList; let i = index"
+                      [class.table-active]="row.selected"
+                    >
+                      <td>
+                        <input
+                          type="checkbox"
+                          [(ngModel)]="row.selected"
+                          (change)="updateSelected(row);"
+                        />
+                      </td>
+                      <td>{{ row.invoice_no }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+                
+              
+                
+              
+                
+                
+                
+              </div>
+              <!-- <div class="pagination-controls" style="margin-top: 1rem; text-align: center;">
+                <button class="btn btn-secondary" (click)="goToPreviousPage()" [disabled]="currentPage === 1">
+                  Previous
+                </button>
+                <span style="margin: 0 1rem;">Page {{ currentPage }} of {{ totalPages }}</span>
+                <button class="btn btn-secondary" (click)="goToNextPage()" [disabled]="currentPage === totalPages">
+                  Next
+                </button>
+              </div> -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 mb-3" style="padding: 1%;">
+          <div class="card card-default" style="margin-left: -1rem;">
+            <div class="card-body">         
+              <div class="form-row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-3"><label class="drslabel">HAWB NO</label></div>
+                <div class="col-lg-6"> <textarea  class="form-control" 
+                    [(ngModel)]="inv" disabled ></textarea></div>
+                <!-- <div class="col-lg-3"></div> -->
+              </div>
+              <br>
+              <!-- <div class="form-row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-3"><label class="drslabel">Operation Status</label></div>
+                <div class="col-lg-6"> <select class="custom-select" [(ngModel)]="updateStatus.operationTypeId">
+                    <option selected hidden>Select</option>
+                    <option *ngFor="let ope_status of ope_status"
+                      value="{{ope_status.operationTypeId}}">
+                      {{ope_status.operationTypeName}}
+                    </option>
+                  </select></div>
+                <div class="col-lg-1"></div>
+              </div> -->
+              <div class="form-row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-3">
+                  <label class="drslabel">Operation Status</label>
+                </div>
+                <div class="col-lg-6">
+                  <select class="custom-select" [(ngModel)]="updateStatus.operationTypeId" (change)="onStatusChange()">
+                    <option selected hidden>Select</option>
+                    <option *ngFor="let ope_status of ope_status" [value]="ope_status.operationTypeId">
+                      {{ ope_status.operationTypeName }}
+                    </option>
+                  </select>
+                </div>
+                <div class="col-lg-1"></div>
+              </div>
+              
+             
+              <br>
+              <div class="form-row">
+                <div class="col-lg-2"></div>
+                <div class="col-lg-3"><label class="drslabel">Operation Date</label></div>
+                <div class="col-lg-6"> <input type="datetime-local" class="form-control" 
+                    [(ngModel)]="updateStatus.manifestDate"></div>
+                <!-- <div class="col-lg-1"> <input type="time" class="form-control" style="border-color:black" [(ngModel)]="time"></div> -->
+              </div>
+              <br>
+              <div class="form-row"
+                *ngIf="updateStatus.getOperationTypeId == '27' || updateStatus.getOperationTypeId == '28'">
+                <div class="col-sm-3">
+                  <label class="sc" style="font-weight: bold;color:black;font-size:15px;">Destination Location</label>
+                </div>
+                <div class="col-sm-7">
+                  <select class="custom-select" style="margin-top: 6px;" [(ngModel)]="updateStatus.destinationId">
+                    <option selected hidden>Select</option>
+                    <option *ngFor="let destinationList of destinationList" value="{{destinationList.destinationId}}">
+                      {{destinationList.destinationName}}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row" *ngIf="updateStatus.operationTypeId==8">
+                <div class="col-sm-3">
+                  <label class="sc" style="font-weight: bold;color:black;font-size:15px;">Received By</label>
+                </div>
+                <div class="col-sm-7">
+                  <input type="text" class="form-control" style="border-color:black"
+                    [(ngModel)]="updateStatus.driverName">
+
+                </div>
+              </div>
+
+              <div class="row">
+                <!-- <div class="col-6"> -->
+                  <button class="btn btn-success btn-sm" type="button" style="margin-left:37%;"
+                    (click)="updateOperationStatus()">Update</button>&nbsp;
+                <!-- </div> -->
+                <!-- <div class="col-6"> -->
+                  <button class="btn btn-danger btn-sm" type="button" 
+                    (click)="resetNew()">Clear</button>&nbsp;
+                    <button class="btn btn-primary btn-sm" type="button" (click)="showfromname()"
+                    [disabled]="update_btn_btn" 
+                 >POD Upload</button>&nbsp;
+                    <!-- <button class="btn btn-primary" type="button" 
+                    (click)="classicModal.show()">Bulk Upload</button>&nbsp; -->
+                <!-- </div>   [disabled]="update_btn_btn" -->
+              </div>
+              <br>
+              <div class="form-row" >
+                <label class="drslabel">OPERATION STATUS
+                  DETAILS</label>
+
+              </div>
+              <div class="row">
+
+                <div class="table-responsive" id="overflow">
+                  <table class="table table-striped table-bordered table-hover" id="customers">
+                    <thead style="background-color: #216579;" id="customers">
+                      <tr>
+                        <th class="th" style="color:white">S.No</th>
+                        <th class="th" style="color:white">Operation Date</th>
+                        <th class="th" style="color:white">Operation Status</th>
+                        <th class="th" style="color:white">HAWB status</th>
+                      </tr>
+                    </thead>
+                    <tbody table id="customers">
+                      <tr *ngFor="let trackingStatusList of trackingStatusList;let i=index"
+                        (click)="changeTableRowColorStatus(i)"
+                        [ngStyle]="{'background-color':rowClickedStatus === i ? 'lightgray' : 'white' }">
+                        <td>{{i+1}}</td>
+                        <td>{{trackingStatusList.manifestDate}}</td>
+                        <td>{{trackingStatusList.operationTypeName}}</td>
+                        <td>{{trackingStatusList.status}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" bsModal #classicModal="bs-modal" tabindex="-1" role="dialog" aria-labelledby="myBigModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Operation Sts Bulk Upload</h4>
+                <button type="button" class="close" aria-label="Close">
+                    <span aria-hidden="true" (click)="classicModal.hide();reset_volume_form()">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <!-- File input for uploading a file -->
+                    <label for="fileUpload">Choose File</label>
+                    <input type="file" id="fileUpload" class="form-control" [(ngModel)]="MultimpleInvoice" (change)="onFileSelected($event)" />
+                </div>
+                <div class="form-group mt-3 d-flex align-items-center">
+                    <!-- Button to download the template -->
+
+                    <!-- Button to refresh -->
+                    <button type="button" class="btn btn-danger ml-3" (click)="insertBulkInvoice()">
+                        Upload
+                    </button>
+                   
+                  <button type="button" class="btn btn-danger me-2 ml-3" (click)="downloadTemplate()">
+                    Download Template
+                </button>
+                <button type="button" class="btn btn-danger ml-3" (click)="resetNew()">
+                  Refresh
+              </button>
+                </div>
+                <div *ngIf="ExcelData" class="row table-responsive">
+                    <table class="table table-bordered table-hover ">
+                      <thead>
+                       <tr>
+                        <th>Si No</th>
+                        <th>HAWB NO</th>
+                       </tr>
+                      </thead>
+                      <tbody>
+                          <tr *ngFor="let data of ExcelData;let i=index">
+                              <td>{{i+1}}</td>
+                              <td>{{data.hawb_no}}</td>
+                          </tr>
+                      </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form [formGroup]="fromnameForm" class="form-validate" role="form" name="registerForm">
+  <div class="modal fade" bsModal #fromnameModal="bs-modal" role="dialog" aria-labelledby="myBigModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xs">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">File Upload</h4>
+          <button type="button" class="close" aria-label="Close">
+            <span aria-hidden="true" (click)="fromnameModal.hide();" >&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="col-lg-12 mb-3">
+            <h4>Choose File</h4>
+            <div class="form-group">
+              <input type="file" name="image" formControlName="image"
+                     (change)="fileProgress($event)" accept="image/*" />
+            </div>
+            
+            <!-- Show upload progress -->
+            <div *ngIf="fileUploadProgress">
+              Upload progress: {{ fileUploadProgress }}%
+            </div>
+        
+            <!-- Show Image Preview -->
+            <div class="image-preview mb-3" *ngIf="previewUrl">
+              <img [src]="previewUrl" height="100" />
+            </div>
+        
+            <!-- Show Uploaded File Path -->
+            <div class="mb-3" *ngIf="uploadedFilePath">
+              Uploaded Path: {{ uploadedFilePath }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

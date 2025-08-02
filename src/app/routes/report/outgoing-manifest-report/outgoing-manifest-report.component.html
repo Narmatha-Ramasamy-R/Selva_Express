@@ -1,0 +1,137 @@
+<form [formGroup]="valForm" class="form-validate" role="form" name="registerForm">
+  <div class="form-row">
+    <div class="col-lg-12">
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+        <div class="row text-center" id="head">
+            <p style="font-size: 22px;">DELIVERY PENDING REPORT</p>
+        </div>
+        <br>
+        <div class="form-row">
+          <div class="col-lg-12">
+            <div class="form-row">
+              <div class="col-lg-3">
+                <label>From Date</label>
+                <input type="date" class="form-control" formControlName="fromdate" #fromdate
+                  (keydown.enter)="todate.focus()">
+              </div>
+              <div class="col-lg-3">
+                <label>To date</label>
+                <input type="date" class="form-control" formControlName="todate" #todate
+                  (keydown.enter)="origin_b.focus()">
+              </div>
+              <!-- <div class="col-lg-3">
+                <label>awb_type</label>
+                <select class="custom-select" formControlName="client_name" #origin_b>
+                  <option value="">-select-</option>
+                  <option value="-1">ALL</option>
+                  <option *ngFor="let get_alpha of get_alpha">{{get_alpha.awb_type}}</option>
+                </select>
+              </div> -->
+              <div class="col-lg-3">
+                <label>Vendor Name </label>
+                <select class="custom-select" formControlName="courier_name" #origin_b>
+                  <option value="">-select-</option>
+                  <option value="-1">ALL</option>
+                  <option *ngFor="let servicetype of vendorName" value="{{servicetype.originName}}">
+                    {{servicetype.originName}}</option>
+                </select>
+              </div>
+              <div class="col-lg-3">
+                <label>Document Type</label>
+                <select class="custom-select" formControlName="mode" #or1igin_b>
+                  <option value="">-select-</option>
+                  <option value="-1">ALL</option>
+                  <option *ngFor="let doc of doc" value="{{doc.documentTypeIdString}}">{{doc.documentTypeIdString}}
+                  </option>
+                </select>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+        <br>
+        <!-- button -->
+
+
+
+
+        <div class="form-row" style="text-align: center;">
+          <div class="form-group col-md-12">
+            <button class="btn btn-danger" type="button" (click)="get_excel()">Search</button>&nbsp;&nbsp;
+            <button class="btn btn-danger" type="button" (click)="export()">PRINT</button>&nbsp;&nbsp;
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div class="card card-default">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-lg-9 mb-3"></div>
+              <div class="col-lg-3 mb-3">
+                <!-- <input type="text"   placeholder="Search here" class="form-control"> -->
+              </div>
+            </div>
+            <div class="table-responsive" style="height: 100vh;overflow: auto;">
+              <table class="table  table-bordered table-hover">
+                <thead style="background-color: #DE200B;top: 0;position: sticky;">
+                  <tr>
+                    <th class="th2" >Sl No</th>
+                    <th class="th2" >Invoice Number</th>
+                    <th class="th2" >Invoice Date </th>
+                    <th class="th2" >Vender</th>
+                    <th class="th2" >Destination</th>
+                    <th class="th2" >Prd</th>
+                    <th class="th2" >Total Wt</th>
+                    <th class="th2" >Total Carton</th>
+
+
+                  </tr>
+                </thead>
+                <tbody *ngFor="let excel_type of excel_type,let i=index">
+                  <tr>
+                  <tr [ngStyle]="{'background-color':rowcolor == i ? 'lightblue' : 'white' }" (click)="TableColor(i)">
+                    <td style="width: 5%;">{{i+1}}</td>
+                    <td>{{excel_type.invoiceNumber}}</td>
+                    <td>{{excel_type.invoiceDate}}</td>
+                    <td>{{excel_type.vender}}</td>
+                    <td>{{excel_type.deliveryArea}}</td>
+                    <td>{{excel_type.prd}}</td>
+                    <td>{{excel_type.totalWeight}}</td>
+
+                    <td>{{excel_type.totalCarton}}</td>
+
+
+
+
+
+
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,72 @@
+<form [formGroup]="valForm" class="form-validate mb-3" role="form" name="registerForm" novalidate="">
+  <div class="card card-default">
+      <div class="card-body">
+        <div>
+      <label class="d-flex justify-content-sm-center" id="man">OFFLOAD</label>
+  </div>
+
+  <div class="form-row">
+    <div class="col-lg-4">
+        <label style="font-size: 20px;color:black;font-weight: bold;" >Mawb No</label>
+        <input type="text" class="form-control"  
+        style="border-color: #DE200B;"   formControlName="mawbNo" (keydown.enter)="gettableoffload()" autofocus>
+        <!-- formControlName="mawbNo" -->
+    </div>
+    </div>
+<br>
+    <div class="form-row">
+      <div class="col-lg-12" style="text-align:center">  
+       <button class="btn btn-success" type="button" (click)="insertsave(valForm.value)">Save</button>&nbsp; 
+       <button class="btn btn-danger" type="button" (click)="reset()">Clear</button>&nbsp; 
+       <button class="btn btn-danger" type="button" (click)="export()">Export</button>&nbsp; 
+</div>
+</div>
+  </div>
+  </div>
+
+<!-- table -->
+<div class="card card-default">
+  <div class="card card-body">
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+      <thead class="table table-striped table-bordered" id="customers" style="background-color: #DE200B;">
+        <tr >
+          <th class="th2" style="color:rgb(255, 255, 255)" cheched><input type="checkbox"  
+            [(ngModel)]="allchecked" [ngModelOptions]="{standalone: true}" (change)="cheched(allchecked)"></th>
+          <!-- (change)="cheched(allchecked)" -->
+          <th class="th2" style="color:rgb(255, 255, 255)">S NO</th>
+          <th class="th2" style="color:white">MANIFEST NO</th>
+          <th class="th2"style="color:white">CD No</th>
+          <th class="th2" style="color:white">Act Pcs</th>
+          <th class="th2" style="color:white">Act Wgt</th> 
+          <th class="th2" style="color:white">Offload Pcs</th> 
+          <th class="th2" style="color:white">Offload Wgt</th> 
+          <th class="th2" style="color:white">Flight No</th> 
+          <th class="th2" style="color:white">Mawb No</th> 
+          <th class="th2" style="color:white">Remarks</th> 
+          <th class="th2" style="color:white">Client Name</th> 
+
+          </tr>
+       </thead>
+       <tbody>
+        <tr *ngFor="let serv of check;let i=index" (click)="edit(i)"> 
+         <td ><input type="checkbox" [(ngModel)]="serv.allchecked" [ngModelOptions]="{standalone: true}"></td>
+         <td>{{i+1}}</td>
+         <td>{{serv.manifestNo}}</td>
+         <td>{{serv.cdNo}}</td>
+         <td>{{serv.actPcs}}</td>
+         <td>{{serv.actWgt}}</td>
+       <td style="width: 10%" (click)="edit(i)"><input  class="form-control" value="{{serv.offloadPcs}}" [(ngModel)]="serv.offloadPcs" [ngModelOptions]="{standalone: true}">
+       <td style="width: 10%" ><input  class="form-control"  value="{{serv.offloadWgt}}" [(ngModel)]="serv.offloadWgt" [ngModelOptions]="{standalone: true}"></td>
+      <td style="width: 10%" ><input class="form-control"   value="{{serv.nextFlightNo}}" [(ngModel)]="serv.nextFlightNo" [ngModelOptions]="{standalone: true}"></td>
+       <td style="width: 10%" ><input class="form-control"   value="{{serv.nextMawbNo}}" [(ngModel)]="serv.nextMawbNo" [ngModelOptions]="{standalone: true}"></td>
+       <td style="width: 10%" ><input  class="form-control"   value="{{serv.remarks}}" [(ngModel)]="serv.remarks" [ngModelOptions]="{standalone: true}"></td>
+       <td>{{serv.clientName}}</td>
+        </tr>
+       </tbody>
+       </table>
+       </div>
+       </div>
+       </div>
+  </form>
+

@@ -1,0 +1,381 @@
+<form [formGroup]="reportForm" class="form-validate rr" role="form" name="registerForm">
+  <div class="form-row">
+    <div class="col-lg-12">
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+        <div class="row" id="head">
+          <div class="col-lg-5"></div>
+          <div class="col-lg-2">
+            <p style="font-size: 22px;">HAWB SALES ENTRY</p>
+          </div>
+          <div class="col-lg-5"></div>
+        </div>
+        <br>
+        <div class="form-row">
+          <div class="col-lg-8">
+            <div class="form-row">
+              <div class="col-sm-6">
+                <label>From Date</label>
+                <input type="date" class="form-control small-dropdown" formControlName="fromDate" #fromdate (keydown.enter)="to_date.focus()">
+              </div>
+              <div class="col-sm-6">
+                <label>To date</label>
+                <input type="date" class="form-control small-dropdown" formControlName="toDate" #to_date (keydown.enter)="origin_b.focus()">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-sm-3" >
+                <label>Origin branch</label>
+                <select class="custom-select small-dropdown" formControlName="branchId"   (keydown.enter)="billing_b.focus()">
+       
+                  <option value="-1">All</option>
+                  <option *ngFor="let billing of billing" value="{{billing.originId}}" >{{billing.originName}}</option>
+                </select>
+              </div>
+              <!-- <div class="col-sm-3" *ngIf="clinet_name == 'ADMIN'">
+                <label>Origin branch</label>
+                <select class="custom-select" formControlName="branchId" #origin_b (keydown.enter)="billing_b.focus()">
+                
+                  
+                  <option *ngFor="let billing of billing" value="{{billing.originId}}" >{{billing.originName}}</option>
+                </select>
+              </div>
+              <div class="col-sm-3" >
+                <label>Origin branch</label>
+                <select class="custom-select" formControlName="branchId" #origin_b (keydown.enter)="billing_b.focus()">
+                
+                  <option value="-1">All</option>
+                  <option *ngFor="let billing of billing" value="{{billing.originId}}" >{{billing.originName}}</option>
+                </select>
+              </div> -->
+              <!-- <div class="col-sm-3" >
+                <label>Billing Branch</label>
+                <select class="custom-select" formControlName="branchId_old" (change)="get_billing(reportForm.value.branchId_old)" disabled>
+                  <option value="-1">All</option>
+                  <option *ngFor="let billingbranch of billingbranch" value="{{billingbranch.pointId}}">{{billingbranch.originName}}</option>
+                </select>
+              </div> -->
+              <div class="col-sm-3" *ngIf="clinet_name == 'ORIGIN' || clinet_name == 'ADMIN'">
+                <label>Billing Branch</label>
+                <select class="custom-select small-dropdown" formControlName="branchId_old" (change)="get_billing(reportForm.value.branchId_old)" #billing_b (keydown.enter)="billing_c.focus()">
+                  <option value="-1">All</option>
+                  <option *ngFor="let billingbranch of billingbranch" value="{{billingbranch.pointId}}">{{billingbranch.originName}}</option>
+                </select>
+              </div>
+              <div class="col-sm-3" *ngIf="clinet_name == 'Customer'">
+                <label>Billing Branch</label>
+                <select class="custom-select small-dropdown" formControlName="branchId_old"  #billing_b (keydown.enter)="billing_c.focus()" >
+                  <option value="-1">All</option>
+                  <option *ngFor="let billingbranch of billingbranch" value="{{billingbranch.originId}}">{{billingbranch.originName}}</option>
+                </select>
+              </div>
+              <!-- <div class="col-sm-3" >
+                <label>Billing Client</label>
+                <select class="custom-select" formControlName="clientId" disabled>
+                 
+                  <option value="-1">All</option>
+                  <option *ngFor="let billingclient of billingclient" value="{{billingclient.originId}}">
+                    {{billingclient.originName}}</option>
+                </select>
+              </div> -->
+              <div class="col-sm-3" *ngIf="clinet_name == 'ORIGIN'">
+                <label>Billing Client</label>
+                <!-- <select class="custom-select" formControlName="clientId" #billing_c (keydown.enter)="billing_dol.focus()">                 
+                
+                  <option *ngFor="let billingclient of billingclient" value="{{billingclient.originId}}">
+                    {{billingclient.originName}}</option>
+                </select> -->
+                <input #billing_c [typeaheadScrollable]=true [typeahead]="billingclient"
+                    class="custom-select custom-select-sm" type="text" [typeaheadMinLength]="0"
+                    formControlName="clientId" [typeaheadOptionField]="'originName'" [(ngModel)]="originName"
+                    (ngModelChange)="client_bill_search(originName);" />
+              </div>
+              <div class="col-sm-3" *ngIf="clinet_name == 'ADMIN'">
+                <label>Billing Client</label>
+                <!-- <select class="custom-select" formControlName="clientId" #billing_c (keydown.enter)="billing_dol.focus()">                
+                  <option *ngFor="let billingclient of billingclient" value="{{billingclient.originId}}">
+                    {{billingclient.originName}}</option>
+                </select> -->
+                <input #billing_c [typeaheadScrollable]=true [typeahead]="billingclient"
+                class="custom-select custom-select-sm" type="text" [typeaheadMinLength]="0"
+                formControlName="clientId" [typeaheadOptionField]="'originName'" [(ngModel)]="originName"
+                (ngModelChange)="client_bill_search(originName);" />
+              </div>
+              <div class="col-sm-3" *ngIf="clinet_name == 'Customer'">
+                <label>Billing Client</label>
+                <input #Billing_Client class="form-control" readonly                
+                    formControlName="clientId" value="{{client_nam}}">
+              </div>
+              <div class="col-sm-3">
+                <label>Destination loc</label>
+                <select class="custom-select small-dropdown" formControlName="destinationId" #billing_dol (keydown.enter)="serv_ty.focus()">
+                 
+                  <option value="-1">All</option>
+                  <option *ngFor="let desloc of desloc" value="{{desloc.locationId}}">{{desloc.locationName}}</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-sm-3">
+                <label>Service Type</label>
+                <select class="custom-select small-dropdown" formControlName="transitTypeId" #serv_ty (keydown.enter)="doc_typ.focus()">
+                 
+                  <option value="-1">All</option>
+                  <option *ngFor="let servicetype of servicetype" value="{{servicetype.transitTypeId}}">{{servicetype.transitTypeName}}</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <label>DocumentType</label>
+                <select class="custom-select small-dropdown" formControlName="documentTypeIdString" #doc_typ (keydown.enter)="paymo_de.focus()">
+                 
+                  <option value="-1">All</option>
+                  <option *ngFor="let doc of doc" value="{{doc.documentTypeIdString}}">{{doc.documentTypeIdString}}</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <label>Payment Mode</label>
+                <select class="custom-select small-dropdown" formControlName="paymentMode" #paymo_de (keydown.enter)="org_f.focus()">
+                 
+                  <option value="-1">All</option>
+                  <option *ngFor="let paymode of paymode" value="{{paymode.paymentMode}}" >{{paymode.paymentMode}}</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <label>Organization</label>
+                <select class="custom-select small-dropdown"   formControlName="organizationId" #org_f (keydown.enter)="air_na.focus()">
+                  <option value="-1">All</option>
+                  <option *ngFor="let organiz of organiz " value="{{organiz.organizationId}}">{{organiz.organizationName}}</option>
+                </select>
+              </div>
+            
+
+            </div>
+          </div>
+          <div class="col-lg-4" >
+            <p class="summary"><i class="fas fa-file-alt mr-2"></i>SUMMARY</p>
+            <div class="form-row">
+              <div class="col-sm-6">
+                <label style="font-weight: bolder;">Total AWB No :&nbsp;&nbsp;<span class="badge badge-primary">{{total_awb}}</span></label>
+              </div>
+              <div class="col-sm-6">
+                <label style="font-weight: bolder;">Total Carton :&nbsp;&nbsp;<span class="badge badge-primary">{{tot_ctn}}</span></label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-sm-6">
+                <label style="font-weight: bolder;">Total Weight :&nbsp;&nbsp;<span class="badge badge-primary">{{itm_vl}}</span></label>
+              </div>
+              <div class="col-sm-6">
+                <label style="font-weight: bolder;">Tot Charge Wt :<span class="badge badge-primary">{{charge_wt}}</span></label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-sm-6">
+                <label style="font-weight: bolder;">Tot Vol Weight :&nbsp;&nbsp;<span class="badge badge-primary">{{tot_volwt}}</span></label>
+              </div>
+              <div class="col-sm-6">
+                <label style="font-weight: bolder;">Tot Freight Amt :&nbsp;&nbsp;<span class="badge badge-primary">{{tot_frieght}}</span></label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="col-sm-6">
+                <label style="font-weight: bolder;">Tot FSC Amt :&nbsp;&nbsp;<span class="badge badge-primary">{{total_fsc}}</span></label>
+              </div>
+              <div class="col-sm-6">
+                <label style="font-weight: bolder;">Total Amount :&nbsp;&nbsp;<span class="badge badge-primary">{{grand_tot}}</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br>
+        <div class="form-row" >
+          <div class="form-group col-md-12" style="display: flex;justify-content: center;">
+            <!-- <button type="button" class="btn-hover color-3" (click)="sales_get_cus()" *ngIf="clinet_name == 'Customer'">Show</button> -->
+            <button type="button" class="btn btn-sm btn-primary" (click)="sales_get()" >Show</button>
+            <!-- <button type="button" class="btn-hover color-3" (click)="get_table()" *ngIf="clinet_name == 'ADMIN'">Show</button> -->
+            <!-- <button type="button" class="btn-hover color-3" (click)="export()"  *ngIf="clinet_name == 'Customer' || clinet_name == 'ORIGIN'">Export</button> -->
+            <button type="button" class="btn btn-sm btn-primary mx-1" (click)="exportJsonToExcelCounter()" >Sales Excel</button>
+            <!-- <button type="button" class="btn-primary btn btn-sm" (click)="exportJsonToExcelpdf()" >Sales Pdf</button>
+            <button type="button" class="btn-primary btn-sm btn mx-1" (click)="exportJsonToExcelDailySalesExcel()" >Daily Excel</button>
+            <button type="button" class="btn btn-sm btn-primary" (click)="exportJsonToExcelDailySalespdf()" >Daily Pdf</button>
+            <button *ngIf="this.sales.clientId ==1129" type="button" class="btn-primary btn-sm btn mx-1" (click)="exportJsonToExcel1()" >Counter Excel</button>
+            <button *ngIf="this.sales.clientId ==1129" type="button" class="btn btn-primary btn-sm" (click)="exportJsonToExcelCounterSalespdf()" >Counter Pdf</button> -->
+          </div>
+        </div>
+        <div class="card card-default shadow-lg mt-4">
+          <div class="card-body">
+            <h4 class="text-center text-dark mb-3">Sales Report</h4>
+            <div *ngIf="isLoading" class="d-flex justify-content-center align-items-center py-5">
+              <div class="spinner-border text-primary" role="status">
+                <span class="sr-only">Loading...</span>
+              </div>
+            </div>
+            <!-- Responsive Table Container -->
+            <div *ngIf="!isLoading" class="table-responsive" id="tableContainer">
+              <table class="table table-striped table-bordered">
+                <thead style="background-color: #216579;">
+                  <tr>
+                    <th class="th2"><i class="fas fa-hashtag"></i> SI_NO</th>
+                    <th class="th2"><i class="fas fa-map-marker-alt"></i> BRANCH NAME</th>
+                    <th class="th2"><i class="fas fa-user"></i> CLIENT NAME</th>
+                    <th class="th2"><i class="fas fa-map"></i> DESTINATION</th>
+                    <th class="th2"><i class="fas fa-file-alt"></i> DOCUMENT TYPE</th>
+                    <th class="th2"><i class="fas fa-list-ol"></i> DOCKET NO</th>
+                    <th class="th2"><i class="fas fa-calendar-day"></i> DOCKET DATE</th>
+                    <th class="th2"><i class="fas fa-shipping-fast"></i> DISPATCH MODE</th>
+                    <th class="th2"><i class="fas fa-box"></i> PCS</th>
+                    <th class="th2"><i class="fas fa-weight"></i> ACTUAL WEIGHT</th>
+                    <th class="th2"><i class="fas fa-ruler"></i> VOLUMETRIC WEIGHT</th>
+                    <th class="th2"><i class="fas fa-balance-scale"></i> CHARGED WEIGHT</th>
+                    <th class="th2"><i class="fas fa-money-bill-wave"></i> RATE PER KG</th>
+                    <th class="th2"><i class="fas fa-money-check-alt"></i> FREIGHT AMOUNT</th>
+                    <th class="th2"><i class="fas fa-coins"></i> FSC AMT</th>
+                    <th class="th2"><i class="fas fa-percentage"></i> CGST</th>
+                    <th class="th2"><i class="fas fa-percentage"></i> SGST</th>
+                    <th class="th2"><i class="fas fa-percentage"></i> IGST</th>
+                    <th class="th2"><i class="fas fa-wallet"></i> GRAND TOTAL</th>
+                    <th class="th2"><i class="fas fa-user-check"></i> RECEIVER NAME</th>
+                    <th class="th2"><i class="fas fa-cogs"></i> ACTION</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let sales_report of sales_report; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ sales_report.branch_name }}</td>
+                    <td>{{ sales_report.client_name }}</td>
+                    <td>{{ sales_report.Location }}</td>
+                    <td>{{ sales_report.document_type }}</td>
+                    <td>{{ sales_report.docket_no }}</td>
+                    <td>{{ sales_report.docket_date }}</td>
+                    <td>{{ sales_report.dispatch_mode }}</td>
+                    <td>{{ sales_report.pcs }}</td>
+                    <td>{{ sales_report.actual_weight }}</td>
+                    <td>{{ sales_report.volumetric_weight }}</td>
+                    <td>{{ sales_report.chargeable_weight }}</td>
+                    <td>{{ sales_report.rate_per_kg }}</td>
+                    <td>{{ sales_report.freight_charge }}</td>
+                    <td>{{ sales_report.FSC_charge }}</td>
+                    <td>{{ sales_report.CGST }}</td>
+                    <td>{{ sales_report.SGST }}</td>
+                    <td>{{ sales_report.IGST }}</td>
+                    <td>{{ sales_report.grand_total }}</td>
+                    <td>{{ sales_report.receiver_name }}</td>
+                    <td style="white-space: nowrap;">
+                      <i class="fas fa-file-pdf text-primary mx-1" (click)="exportToPDF(sales_report.docket_no)"></i>
+                      <i class="fas fa-file-excel text-primary mx-1" (click)="exportToExcel(sales_report.docket_no)"></i>
+                      <i class="fas fa-trash-alt text-primary mx-1" (click)="delete(sales_report.docket_no)"></i>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+        <!-- <div class="card card-default" *ngIf="clinet_name == 'ADMIN'">
+          <div class="table-responsive" id="overflow">
+            <table class="table table-striped table-bordered" id="customers">
+              <thead style="background-color: #DE200B;top: 0;position: sticky;">
+                <tr>
+                  <th class="th2">SI_NO</th>
+                  <th class="th2">Dispatch_Date</th>
+                  <th class="th2">Dispatch_Destination</th>
+                  <th class="th2">Agent_Name</th>
+                  <th class="th2">MAWB_No</th>
+                  <th class="th2">Flight_No</th>
+                  <th class="th2">Airlines_Name</th>
+                  <th class="th2">Connection</th>
+                  <th class="th2">Dispatch_Pcs</th>
+                  <th class="th2">Dispatch_Wt</th>
+                  <th class="th2">Excess_Wt</th>
+                  <th class="th2">Manifest_pcs</th>
+                  <th class="th2">Manifest_Wgt</th>
+                  <th class="th2">Dispatch_Remarks</th>
+                  <th class="th2">Consignor_Name</th>
+                  <th class="th2">Consignee_Name</th>
+                  <th class="th2">Invoice_no</th>
+                  <th class="th2">Invoice_Date</th>
+                  <th class="th2">Destination_Name</th>
+                  <th class="th2">Total_Ctn</th>
+                  <th class="th2">Total_wt</th>
+                  <th class="th2">Chargeable_Wt</th>
+                  <th class="th2">Rate_per_kg</th>
+                  <th class="th2">Booked_By</th>
+                  <th class="th2">Auditing</th>
+                  <th class="th2">Manifest_No</th>
+                  <th class="th2">Branch_Inscan</th>
+                  <th class="th2">Drs_Manifest</th>
+                  <th class="th2">Delivery_status</th>
+                  <th class="th2">POD_Status</th>
+                  <th class="th2">Remarks</th>
+                  <th class="th2">OD_charge</th>
+                  <th class="th2">OD_AMO</th>
+                  <th class="th2">Bill_No</th>
+                  <th class="th2">Bill_Amt</th>
+                  <th class="th2">Purchase_Invoice</th>
+                  <th class="th2">CD_Cancel_Status</th>
+                  <th class="th2">Reference_No</th>
+                  <th class="th2">organizationName</th>
+                  <th class="th2">Offload_pcs</th>
+                  <th class="th2">Offload_wgt</th>
+                  <th class="th2">Next_flight_no</th>
+                  <th class="th2">Next_MAWB_no</th>
+                  <th class="th2">Offload_Remarks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let sales_report of sales_reports, let i=index">
+                  <td>{{i+1}}</td>
+                  <td>{{sales_report.dispatchDate}}</td>
+                  <td>{{sales_report.dispatchDestination}}</td>
+                  <td>{{sales_report.agentName}}</td>
+                  <td>{{sales_report.mawbNo}}</td>
+                  <td>{{sales_report.flightNo}}</td>
+                  <td>{{sales_report.shipmentCompanyName}}</td>
+                  <td>{{sales_report.connectionName}}</td>            
+                  <td>{{sales_report.dispatchPcs}}</td>
+                  <td>{{sales_report.dispatchWgt}}</td>
+                  <td>{{sales_report.excessWgt}}</td>
+                  <td>{{sales_report.manifestPcs}}</td>
+                  <td>{{sales_report.manifestWgt}}</td>              
+                  <td>{{sales_report.dispatchRemarks}}</td>                
+                  <td>{{sales_report.senderName}}</td>
+                  <td>{{sales_report.receiverName}}</td>
+                  <td>{{sales_report.invoiceNumber}}</td>
+                  <td>{{sales_report.invoiceDate}}</td>
+                  <td>{{sales_report.destinationName}}</td>
+                  <td>{{sales_report.totalCarton}}</td>
+                  <td>{{sales_report.totalWeight}}</td>
+                  <td>{{sales_report.chargableWt}}</td>
+                  <td>{{sales_report.ratePerKg}}</td>
+                  <td></td>
+                  <td></td>
+                  <td>{{sales_report.manifestNumber}}</td>
+                  <td>{{sales_report.inscanManifestNumber}}</td>
+                  <td>{{sales_report.drsManifestNumber}}</td>
+                  <td>{{sales_report.invoiceStatus}}</td>
+                  <td>{{sales_report.podStatus}}</td>
+                  <td>{{sales_report.remarks}}</td>
+                  <td>{{sales_report.odCharge}}</td>
+                  <td>{{sales_report.odAmount}}</td>
+                  <td>{{sales_report.billNo}}</td>
+                  <td>{{sales_report.billAmount}}</td>
+                  <td>{{sales_report.purchaseInvoiceNo}}</td>
+                  <td>{{sales_report.cancelStatus}}</td>
+                  <td>{{sales_report.refNo}}</td>
+                  <td>{{sales_report.organizationName}}</td>
+                  <td>{{sales_report.offloadPcs}}</td>
+                  <td>{{sales_report.offloadWgt}}</td>
+                  <td>{{sales_report.nextFlightNo}}</td>
+                  <td>{{sales_report.nextMawbNo}}</td>
+                  <td>{{sales_report.offloadRemarks}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>       
+        </div> -->
+
+
+      </div>
+    </div>
+  </div>
+</form>

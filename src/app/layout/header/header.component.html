@@ -1,0 +1,114 @@
+<!-- START Top Navbar-->
+<nav class="navbar topnavbar" role="navigation">
+    <!-- START navbar header-->
+    <div class="navbar-header">
+        <a class="navbar-brand" href="#/">
+            <div class="brand-logo">
+                <img class="img-fluid" src="assets/img/selva.png"  alt="App Logo" 
+                 />
+            </div>
+            <div class="brand-logo-collapsed">
+                <img class="img-fluid" src="assets/img/selvacr.png" alt="App Logo" style="height: 30px;width: 50px;"/>
+            </div>
+        </a>
+    </div>
+    <!-- END navbar header-->
+    <!-- START Left navbar-->
+    <ul class="navbar-nav mr-auto flex-row">
+        <li class="nav-item">
+            <!-- Button used to collapse the left sidebar. Only visible on tablet and desktops-->
+            <a class="nav-link d-none d-md-block d-lg-block d-xl-block" trigger-resize="" (click)="toggleCollapsedSideabar()" *ngIf="!isCollapsedText()" style="color: #000;">
+                <em class="fas fa-bars"></em>
+            </a>
+            <!-- Button to show/hide the sidebar on mobile. Visible on mobile only.-->
+            <a class="nav-link sidebar-toggle d-md-none" (click)="settings.toggleLayoutSetting('asideToggled'); $event.stopPropagation()" style="color: #000;">
+                <em class="fas fa-bars"></em>
+            </a>
+        </li>
+        <!-- START User avatar toggle-->
+        <!-- <li class="nav-item d-none d-md-block">
+            <a  class="nav-link" (click)="toggleUserBlock($event)" style="color: #000;">
+                <em class="icon-user"></em>
+            </a>
+        </li> -->
+        <li class="nav-item d-none d-md-block" >
+            <h4 style="font-weight: bold;color :#fff;margin-top: 17px;background-color: #15ac9c;border-radius: 10px;padding: 2px 10px;">{{user_name}} - {{branch_name}}</h4>
+
+        </li>
+        <!-- END User avatar toggle-->
+        <!-- START lock screen-->
+        <!-- <li class="nav-item d-none d-md-block">
+            <a class="nav-link"  title="Lock screen" [routerLink]="'/lock'">
+                <em class="icon-lock"></em>
+            </a>
+        </li> -->
+        <!-- END lock screen-->
+    </ul>
+    <!-- END Left navbar-->
+    <!-- START Right Navbar-->
+    <ul class="navbar-nav flex-row">
+        <!-- Search icon-->
+        <!-- <li class="nav-item">
+            <a class="nav-link" (click)="openNavSearch($event)">
+                <em class="icon-magnifier"></em>
+            </a>
+        </li> -->
+        <!-- Fullscreen (only desktops)-->
+        <li class="nav-item dropdown dropdown-list" dropdown>
+            <a class="nav-link dropdown-toggle dropdown-toggle-nocaret" dropdownToggle style="color:black ;">
+                <em class="icon-bell"></em>
+                <span class="badge badge-danger">1</span>
+            </a>
+            <!-- START Dropdown menu-->
+            <div *dropdownMenu class="dropdown-menu dropdown-menu-right animated flipInX">
+                <div class="dropdown-item">
+                    <!-- START list group-->
+                    <div class="list-group">
+                       <!-- list item-->
+                       <div class="list-group-item list-group-item-action">
+                          <div class="media">
+                             <div class="align-self-start mr-2">
+                                <em class="fas fa-envelope fa-2x text-info"></em>
+                             </div>
+                             <div class="media-body">
+                                <p class="m-0">Weight Change</p>
+                                <p class="m-0 text-muted text-sm">weight change #invoice</p>
+                             </div>
+                          </div>
+                       </div>
+                    </div>
+                    <!-- END list group-->
+                </div>
+            </div>
+            <!-- END Dropdown menu-->
+        </li>&nbsp;&nbsp;
+        
+        <li class="nav-item">
+            <a class="nav-link" (click)="logout()" style="color:brown ;">
+                <em class="fa-1x fas fa-power-off"></em>
+            </a>
+                <!-- <button class="mb-1 mr-1 btn btn-secondary" type="button" (click)="logout()"  style="margin-top: 10px;"><li style="color: red">Logout</li></button> -->
+            </li>
+        
+        <li class="nav-item d-none d-md-block">
+            <a class="nav-link" #fsbutton (click)="toggleFullScreen($event)" style="color:black ;">
+                <em class="fa fa-expand"></em>
+            </a>
+        </li>
+        <!-- START Alert menu-->
+        
+        <!-- END Alert menu-->
+        <!-- START Offsidebar button-->
+        <!-- <li class="nav-item">
+            <a class="nav-link" (click)="toggleOffsidebar(); $event.stopPropagation()">
+                <em class="icon-notebook"></em>
+            </a>
+        </li> -->
+        <!-- END Offsidebar menu-->
+    </ul>
+    <!-- END Right Navbar-->
+
+    <app-navsearch [visible]="getNavSearchVisible()" (onclose)="setNavSearchVisible(false)"></app-navsearch>
+
+</nav>
+<!-- END Top Navbar-->

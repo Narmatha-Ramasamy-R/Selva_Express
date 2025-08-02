@@ -1,0 +1,173 @@
+// #man{   
+//     // text-align:center;
+//     font-size: 20px;
+//     color:rgba(0, 0, 0, 0.781);
+//     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+//     font-weight: bold;
+// }
+#con{   
+  // text-align:center;
+  font-size: 20px;
+  color:rgba(0, 0, 0, 0.781);
+  font-weight: bold;
+}
+// .th2{
+//     color:white;
+// }
+// // .nn{
+// //     background-color: var(--button-bg-color);
+// //     border-color: var(--button-border-color);
+// //     color: var(--button-text-color);
+// //     }
+
+// thead { 
+//     padding: 1px !important;
+//     height: 12px;
+  
+//   }
+#overflow2 {
+  height: 30em;
+  overflow: scroll;
+  border: 1px solid #ccc;
+}
+//   #customers th{
+//     padding-top: 1%;
+//     padding-bottom: 1%;
+//     color: white;
+//     font-size: small;
+//     text-align: center;
+  
+// }
+
+// .MANIFEST_SIZ{
+//     font-size: 15px;
+//     color:black;
+//     font-weight: bold;
+// }
+
+
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  background-color: teal;
+  color: #fff;
+  height: 40px;
+  margin-top: -5px;
+}
+
+.nav-links a {
+  color: #fff;
+}
+
+.menu {
+  display: flex;
+  gap: 2em;
+  font-size: 18px;
+}
+
+.menu li:hover {
+  background-color: #4c9e9e;
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+.menu li {
+  padding: 0px 14px;
+}
+
+input,select {
+  border-color: #DE200B;
+  border-radius: 3px;
+  text-align: center;
+  text-transform: uppercase;
+  height: 78%;
+}
+select{
+  font-size: 14px;
+}
+
+.btnbtn {
+  height: 28px;
+  background-color: rgb(0, 190, 190);
+  color: #fff;
+  border-radius: 4px;
+
+}
+
+label {
+  font-weight: bold;
+  color: rgb(27, 27, 27);
+}
+
+textarea {
+  border-color: #DE200B;
+  border-radius: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+// select {
+//   border-color: #DE200B;
+//   border-radius: 3px;
+//   text-align: center;
+// }
+
+
+//   .required {
+//     color: red;
+//   }
+
+.popupheading {
+  font-size: 18px;
+  font-weight: bolder;
+  color: rgb(29, 29, 29);
+}
+
+th {
+  text-align: center;
+}
+
+td {
+  text-align: center;
+  color: black;
+}
+
+.card {
+  box-shadow: 5px 5px 5px 5px;
+}
+
+// tbody {
+//   display: block;
+//   overflow: auto;
+//   height: 330px;
+//   text-align: center;
+// }
+thead,
+
+
+.trhover:hover {
+  background-color: rgb(173, 234, 252);
+  // cursor: pointer;
+}
+
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+tr:focus {
+  outline: none;
+}
+
+//   button:focus {
+//     background-color: rgb(231, 235, 0);
+//     color: black;
+//   }
+
+.slow-animation {
+  animation: swal-show 0.01s !important;
+}
+#top{
+  margin-top: -1rem !important;
+}
